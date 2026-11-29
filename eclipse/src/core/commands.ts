@@ -7,7 +7,7 @@ const ROOT_DESC: Record<string, string> = {
   mod: 'Moderation', automod: 'Auto-moderation', info: 'Server/user/role/avatar info', afk: 'AFK status', poll: 'Polls', panel: 'Role panels',
   starboard: 'Starboard', welcome: 'Welcome/leave/boost cards', security: 'Anti-nuke & security', economy: 'Economy', shop: 'Server shop', level: 'Levels & XP',
   profile: 'Profile cards', embed: 'Embed templates', ticket: 'Tickets', giveaway: 'Giveaways', admin: 'Admin utilities', invite: 'Invites', music: 'Music queue',
-  ai: 'AI assistant', trigger: 'Smart triggers', remind: 'Reminders', workflow: 'Automations', game: 'Toss & arcade', akinator: 'Akinator', anicatch: 'AniCatch', eclipse: 'Eclipse core', staff: 'Staff hierarchy panel', trust: 'Staff tier trust', dashboard: 'Control dashboard', antinuke: 'Anti-nuke', antiraid: 'Anti-raid shield', verify: 'Verification gate', backup: 'Server backups',
+  ai: 'AI assistant', trigger: 'Smart triggers', remind: 'Reminders', workflow: 'Automations', game: 'Toss & arcade', akinator: 'Akinator', anicatch: 'AniCatch', eclipse: 'Eclipse core', staff: 'Staff hierarchy panel', trust: 'Staff tier trust', dashboard: 'Control dashboard', antinuke: 'Anti-nuke', antiraid: 'Anti-raid shield', verify: 'Verification gate', backup: 'Server backups', text: 'Text tools', codec: 'Encoding, ciphers and hashes', analyze: 'Text analysis', math: 'Maths', convert: 'Unit and date conversion', time: 'Dates and times', fun: 'Random and fun', gen: 'Random generators', color: 'Colour tools',
 };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 

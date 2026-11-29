@@ -11,6 +11,7 @@ const L: Record<string, () => Promise<Module>> = {
   backups: () => import('../modules/backups/index.js'),
   afk: () => import('../modules/afk/index.js'),
   giveaways: () => import('../modules/giveaways/index.js'),
+  extra: () => import('../modules/extra/index.js'),
   economy: () => import('../modules/economy.js'),
   tickets: () => import('../modules/tickets.js'),
   admin: () => import('../modules/admin.js'),

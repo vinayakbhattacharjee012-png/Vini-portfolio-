@@ -25,6 +25,9 @@ src/storage/   JSON store (atomic, debounced). tests/ scripts/
 
 Ranks: **Owner (0) › Extra Owner (1) › Trusted Mod (2) › Extra Mod (3)**. Delegated ranks (`grant`) work *instead of* a Discord permission; `tier` requirements ignore Discord permissions entirely. Staff cannot moderate someone of equal/higher rank.
 
+## Extra tools (`src/modules/extra/tools.ts`)
+210 pure utilities in 9 roots (`/text`, `/codec`, `/analyze`, `/math`, `/convert`, `/time`, `/fun`, `/gen`, `/color`). Each is one catalog feature with one handler, and each takes a single optional `input`. No network calls.
+
 ## Honest limits
 - Audio: queue engine is real; **no playback** (needs `@discordjs/voice` + a stream provider + an adapter that is not written). `/music status` says so.
 - AI: needs `AI_API_URL/KEY/MODEL`; otherwise an explicit setup notice. `/ai research` has no web search.
