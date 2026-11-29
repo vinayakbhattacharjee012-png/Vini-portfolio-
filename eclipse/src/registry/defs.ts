@@ -1,3 +1,4 @@
+import { quickBases } from './defs-quick.js';
 import { extraBases } from './defs-extra.js';
 import { Catalog, makeBase, type AxisVal, type Base, type DefExtra } from './catalog.js';
 import { GUARDS } from '../modules/security/engine.js';
@@ -179,4 +180,4 @@ d('core', 'eclipse', 'health', 'Latency, memory, registry, permission diagnostic
 d('core', 'eclipse', 'module', 'Enable/disable a module for this server', { p: 'ManageGuild', risk: true, o: 'name:s!,enabled:b!' });
 d('core', 'eclipse', 'bundle', 'List or apply preset bundles', { p: 'ManageGuild', risk: true, o: 'name:s,apply:b' });
 
-export const catalog = new Catalog([...B, ...extraBases()]);
+export const catalog = new Catalog([...B, ...extraBases(), ...quickBases()]);
