@@ -1,0 +1,7 @@
+node_modules
+.env
+data
+site
+tests
+*.zip
+.git
