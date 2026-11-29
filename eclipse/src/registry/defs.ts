@@ -77,7 +77,7 @@ d('security', 'antiraid', 'toggle', 'Turn the join shield on/off', { t: 1, risk:
 d('security', 'antiraid', 'config', 'Tune surge/age/score/action', { t: 1, risk: true, o: 'joins:i,window_sec:i,min_age:i,score_at:i,action:s', ax: axis({ joins: range(2, 30), window_sec: [5, 10, 15, 30, 60], action: ['flag', 'quarantine', 'kick'] }) });
 d('security', 'antiraid', 'panic', 'Panic lockdown (lock channels, pause invites)', { t: 1, risk: true, cd: 30000 });
 d('security', 'antiraid', 'recover', 'Recover / unlock', { t: 1, risk: true, cd: 30000 });
-d('verification', 'verify', 'setup', 'Post the verification gate', { t: 1, risk: true, o: 'mode:s!,role:r!,channel:c,difficulty:s,failure:s,min_age:i,quarantine:r', ax: axis({ mode: ['button', 'captcha', 'hybrid'], difficulty: ['easy', 'medium', 'hard'], failure: ['silent', 'cooldown', 'quarantine', 'kick'], min_age: [1, 3, 7, 14, 30, 90] }) });
+d('verification', 'verify', 'setup', 'Post the verification gate', { t: 1, risk: true, o: 'role:r!,level:i,mode:s,channel:c,difficulty:s,failure:s,min_age:i,quarantine:r', ax: axis({ mode: ['button', 'captcha', 'hybrid'], difficulty: ['easy', 'medium', 'hard'], failure: ['silent', 'cooldown', 'quarantine', 'kick'], min_age: [1, 3, 7, 14, 30, 90] }) });
 d('verification', 'verify', 'status', 'Show verification config', { g: 2, e: true });
 d('verification', 'verify', 'override', 'Manually verify a member', { g: 2, risk: true, o: 'user:u!' });
 d('backups', 'backup', 'create', 'Snapshot roles, channels, overwrites, settings', { t: 1, risk: true, cd: 30000 });

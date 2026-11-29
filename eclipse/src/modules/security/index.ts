@@ -3,7 +3,7 @@ import { audit } from '../../core/audit.js';
 import { done, gate, refuse } from '../../core/guard.js';
 import { DANGEROUS_PERMS, isDangerous } from '../../core/hierarchy.js';
 import type { Deps, Handler, Lite, Module } from '../../core/types.js';
-import { edit, panel, rows } from '../../ui/componentsV2.js';
+import { edit, panel, rows, STATUS } from '../../ui/componentsV2.js';
 import { listSnaps, restoreMissing, takeSnapshot, cfgOf as backupCfg } from '../backups/index.js';
 import { staffTier, type Tier } from '../staff/tiers.js';
 import { target } from '../util.js';
@@ -22,7 +22,10 @@ export async function incident(d: Lite, g: Guild, guard: string, by: string, not
   audit(d.store, d.client, { guildId: g.id, userId: by, feature: `incident.${guard}`, phase: 'ok', detail: note.slice(0, 300) });
   const ch = logChannel(d, g); if (!ch?.isSendable()) return;
   const row = new ActionRowBuilder<ButtonBuilder>().addComponents(new ButtonBuilder().setCustomId('security:panic:alert').setLabel('Panic Lockdown').setStyle(ButtonStyle.Danger), new ButtonBuilder().setCustomId('security:recover:alert').setLabel('Recover / Unlock').setStyle(ButtonStyle.Success));
-  await ch.send(panel({ title: '🚨 Security incident', badge: GUARDS[guard]?.label ?? guard, accent: 0xed4245, icon: 'shield', body: [rows([['Actor', `<@${by}>`], ['Detail', note.slice(0, 500)], ['When', `<t:${Math.floor(Date.now() / 1000)}:R>`]])], controls: [row] })).catch(() => {});
+  const g0 = GUARDS[guard], L = c.limits[guard], raid = guard === 'raid';
+  await ch.send(panel({ title: raid ? '📡 Anti-Raid alert' : g0?.severity === 'low' ? '⚠️ Anti-Nuke alert' : '🚨 Anti-Nuke triggered', badge: g0?.label ?? (raid ? 'Raid shield' : guard), accent: g0?.severity === 'low' ? 0xfee75c : 0xed4245, icon: raid ? 'radar' : 'shield',
+    body: [rows([['Actor', `<@${by}>`], ['Guard', g0?.label ?? guard], ...(L ? [['Limit', `${L.limit} per ${L.windowSec}s`] as [string, string]] : []), ['When', `<t:${Math.floor(Date.now() / 1000)}:R>`]]), `**Action taken**\n> ${note.slice(0, 600)}`],
+    footer: 'Use the buttons to lock the server or recover', controls: [row] })).catch(() => {});
 }
 
 /** Quarantine = remember + strip every removable role, then add the quarantine role. Reversible via release(). */
@@ -75,7 +78,12 @@ export const H: Record<string, Handler> = {
   async 'dashboard.dashboard'(c) { return render('overview', c, c.guild, staffTier(c.store, c.guild, c.actor)); },
   async 'antinuke.panel'(c) { return render('antinuke', c, c.guild, staffTier(c.store, c.guild, c.actor)); },
   async 'antiraid.panel'(c) { return render('antiraid', c, c.guild, staffTier(c.store, c.guild, c.actor)); },
-  async 'antinuke.toggle'(c) { const s = cfgOf(c.store, c.guild.id); s.on = !!c.a.enabled; saveSec(c.store, c.guild.id, s); return `🛡️ Anti-Nuke ${s.on ? 'ENABLED' : 'DISABLED'}.`; },
+  async 'antinuke.toggle'(c) {
+    const s = cfgOf(c.store, c.guild.id); s.on = !!c.a.enabled; saveSec(c.store, c.guild.id, s);
+    return panel({ title: 'Anti-Nuke', badge: s.on ? STATUS.on : STATUS.off, accent: s.on ? 0x57f287 : 0x747f8d, icon: 'shield', ephemeral: true,
+      body: [rows([['Punishment', s.punish], ['Auto-restore', s.autoRestore ? 'on (latest backup)' : 'off'], ['Quarantine role', s.quarantine ? `<@&${s.quarantine}>` : '⚠️ not set'], ['Whitelisted', s.trusted.length], ['Guards', `${Object.keys(GUARDS).length} active`]]),
+        s.on && !s.quarantine && s.punish === 'quarantine' ? '> ⚠️ Punishment is **quarantine** but no quarantine role is set. Offenders will only lose dangerous roles. Set one with `/antinuke role`.' : '> Watching channels, roles, webhooks, bans, kicks, bot adds and vanity changes.'] });
+  },
   async 'antinuke.threshold'(c) {
     const s = cfgOf(c.store, c.guild.id), k = String(c.a.guard); if (!GUARDS[k]) return `Guards: ${Object.keys(GUARDS).join(', ')}`;
     s.limits[k] = { limit: Math.min(25, Math.max(0, Number(c.a.limit))), windowSec: Math.min(300, Math.max(1, Number(c.a.window_sec))) }; saveSec(c.store, c.guild.id, s); return `✅ ${GUARDS[k].label}: ${s.limits[k].limit} per ${s.limits[k].windowSec}s.`;
