@@ -1,4 +1,5 @@
 import { Catalog, makeBase, type AxisVal, type Base, type DefExtra } from './catalog.js';
+import { GUARDS } from '../modules/security/engine.js';
 
 const range = (a: number, b: number, step = 1) => Array.from({ length: Math.floor((b - a) / step) + 1 }, (_, i) => a + i * step);
 const REASONS = ['spam', 'harassment', 'raid', 'nsfw', 'advertising', 'toxicity', 'scam', 'impersonation', 'ban-evasion', 'off-topic', 'threats', 'other'];
@@ -12,18 +13,18 @@ const d = (module: string, root: string, name: string, desc: string, x?: DefExtr
 const axis = (o: Record<string, AxisVal[]>) => o;
 
 // ── moderation ───────────────────────────────────────────────────────────────
-d('moderation', 'mod', 'ban', 'Ban a member', { p: 'BanMembers', risk: true, cd: 2000, o: 'user:u!,reason:s,days:i', ax: axis({ reason: REASONS, days: DAYS }) });
-d('moderation', 'mod', 'unban', 'Unban by user ID', { p: 'BanMembers', risk: true, o: 'userid:s!,reason:s', ax: axis({ reason: REASONS }) });
-d('moderation', 'mod', 'tempban', 'Ban for N hours then auto-unban', { p: 'BanMembers', risk: true, cd: 2000, o: 'user:u!,hours:i,reason:s,days:i', ax: axis({ hours: HOURS, reason: REASONS, days: [0, 1, 7] }) });
-d('moderation', 'mod', 'softban', 'Ban+unban to purge recent messages', { p: 'BanMembers', risk: true, cd: 2000, o: 'user:u!,reason:s,days:i', ax: axis({ reason: REASONS, days: range(1, 7) }) });
-d('moderation', 'mod', 'kick', 'Kick a member', { p: 'KickMembers', risk: true, o: 'user:u!,reason:s', ax: axis({ reason: REASONS }) });
-d('moderation', 'mod', 'timeout', 'Timeout a member', { p: 'ModerateMembers', risk: true, o: 'user:u!,minutes:i,reason:s', ax: axis({ minutes: MIN, reason: REASONS }) });
-d('moderation', 'mod', 'unmute', 'Remove a timeout', { p: 'ModerateMembers', risk: true, o: 'user:u!,reason:s', ax: axis({ reason: REASONS }) });
-d('moderation', 'mod', 'warn', 'Warn a member (logged as a case)', { p: 'ModerateMembers', risk: true, o: 'user:u!,reason:s,severity:i', ax: axis({ reason: REASONS, severity: SEVERITY }), ctx: { type: 'user', label: 'Eclipse: Warn' } });
-d('moderation', 'mod', 'cases', 'List cases for a user', { p: 'ModerateMembers', o: 'user:u!' });
-d('moderation', 'mod', 'case', 'Show one case', { p: 'ModerateMembers', o: 'id:i!' });
-d('moderation', 'mod', 'purge', 'Bulk delete recent messages', { p: 'ManageMessages', risk: true, cd: 3000, o: 'amount:i!,filter:s,user:u', ax: axis({ amount: range(1, 100), filter: ['all', 'bots', 'humans', 'links', 'attachments', 'embeds'] }) });
-d('moderation', 'mod', 'slowmode', 'Set channel slowmode', { p: 'ManageChannels', risk: true, o: 'seconds:i!,channel:c', ax: axis({ seconds: [0, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 21600] }) });
+d('moderation', 'mod', 'ban', 'Ban a member', { g: 2, p: 'BanMembers', risk: true, cd: 2000, o: 'user:u!,reason:s,days:i', ax: axis({ reason: REASONS, days: DAYS }) });
+d('moderation', 'mod', 'unban', 'Unban by user ID', { g: 2, p: 'BanMembers', risk: true, o: 'userid:s!,reason:s', ax: axis({ reason: REASONS }) });
+d('moderation', 'mod', 'tempban', 'Ban for N hours then auto-unban', { g: 2, p: 'BanMembers', risk: true, cd: 2000, o: 'user:u!,hours:i,reason:s,days:i', ax: axis({ hours: HOURS, reason: REASONS, days: [0, 1, 7] }) });
+d('moderation', 'mod', 'softban', 'Ban+unban to purge recent messages', { g: 2, p: 'BanMembers', risk: true, cd: 2000, o: 'user:u!,reason:s,days:i', ax: axis({ reason: REASONS, days: range(1, 7) }) });
+d('moderation', 'mod', 'kick', 'Kick a member', { g: 2, p: 'KickMembers', risk: true, o: 'user:u!,reason:s', ax: axis({ reason: REASONS }) });
+d('moderation', 'mod', 'timeout', 'Timeout a member', { g: 3, p: 'ModerateMembers', risk: true, o: 'user:u!,minutes:i,reason:s', ax: axis({ minutes: MIN, reason: REASONS }) });
+d('moderation', 'mod', 'unmute', 'Remove a timeout', { g: 3, p: 'ModerateMembers', risk: true, o: 'user:u!,reason:s', ax: axis({ reason: REASONS }) });
+d('moderation', 'mod', 'warn', 'Warn a member (logged as a case)', { g: 3, p: 'ModerateMembers', risk: true, o: 'user:u!,reason:s,severity:i', ax: axis({ reason: REASONS, severity: SEVERITY }), ctx: { type: 'user', label: 'Eclipse: Warn' } });
+d('moderation', 'mod', 'cases', 'List cases for a user', { g: 3, p: 'ModerateMembers', o: 'user:u!' });
+d('moderation', 'mod', 'case', 'Show one case', { g: 3, p: 'ModerateMembers', o: 'id:i!' });
+d('moderation', 'mod', 'purge', 'Bulk delete recent messages', { g: 3, p: 'ManageMessages', risk: true, cd: 3000, o: 'amount:i!,filter:s,user:u', ax: axis({ amount: range(1, 100), filter: ['all', 'bots', 'humans', 'links', 'attachments', 'embeds'] }) });
+d('moderation', 'mod', 'slowmode', 'Set channel slowmode', { g: 3, p: 'ManageChannels', risk: true, o: 'seconds:i!,channel:c', ax: axis({ seconds: [0, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 21600] }) });
 d('moderation', 'mod', 'lock', 'Lock a channel for @everyone', { p: 'ManageChannels', risk: true, o: 'channel:c,reason:s', ax: axis({ reason: REASONS }) });
 d('moderation', 'mod', 'unlock', 'Unlock a channel', { p: 'ManageChannels', risk: true, o: 'channel:c,reason:s', ax: axis({ reason: REASONS }) });
 
@@ -41,7 +42,6 @@ d('community', 'info', 'server', 'Server information');
 d('community', 'info', 'user', 'User information', { o: 'user:u', ctx: { type: 'user', label: 'Eclipse: Inspect' } });
 d('community', 'info', 'role', 'Role information', { o: 'role:r!' });
 d('community', 'info', 'avatar', 'Show an avatar', { o: 'user:u' });
-d('community', 'afk', 'afk', 'Set AFK status (mentions are summarised on return)', { o: 'reason:s', cd: 5000 });
 d('community', 'poll', 'poll', 'Create a button poll', { cd: 5000, o: 'question:s!,options:s!,minutes:i', ax: axis({ minutes: [5, 15, 30, 60, 180, 720, 1440] }) });
 d('community', 'panel', 'buttons', 'Role panel with buttons', { p: 'ManageRoles', risk: true, o: 'title:s!,roles:s!,channel:c' });
 d('community', 'panel', 'select', 'Role panel with a select menu', { p: 'ManageRoles', risk: true, o: 'title:s!,roles:s!,channel:c' });
@@ -50,16 +50,45 @@ d('community', 'welcome', 'set', 'Configure welcome/leave/boost cards', { p: 'Ma
 d('community', 'welcome', 'test', 'Preview a card', { p: 'ManageGuild', o: 'kind:s!', ax: axis({ kind: ['welcome', 'leave', 'boost'] }) });
 
 // ── security (Wick) ──────────────────────────────────────────────────────────
-d('security', 'security', 'enable', 'Turn anti-nuke on/off', { p: 'Administrator', risk: true, o: 'enabled:b!', ax: axis({ enabled: [true, false] }) });
-d('security', 'security', 'threshold', 'Set guard threshold (actions per window)', { p: 'Administrator', risk: true, o: 'guard:s!,limit:i!,window_sec:i!', ax: axis({ guard: ['channelDelete', 'channelCreate', 'roleDelete', 'roleCreate', 'webhook', 'ban', 'kick'], limit: range(1, 20), window_sec: [5, 10, 20, 30, 60, 120, 300] }) });
-d('security', 'security', 'trust', 'Trust/untrust a user or role (bypasses guards)', { p: 'Administrator', risk: true, o: 'user:u,role:r,remove:b' });
-d('security', 'security', 'status', 'Show security config', { p: 'ManageGuild' });
-d('security', 'security', 'quarantine', 'Set the quarantine role', { p: 'Administrator', risk: true, o: 'role:r!' });
-d('security', 'security', 'lockdown', 'Emergency: lock every text channel', { p: 'Administrator', risk: true, cd: 30000, o: 'reason:s', ax: axis({ reason: REASONS }) });
-d('security', 'security', 'recover', 'End lockdown and restore channels', { p: 'Administrator', risk: true, cd: 30000 });
-d('security', 'security', 'verify', 'Configure the verification gate', { p: 'Administrator', risk: true, o: 'role:r!,channel:c!' });
-d('security', 'security', 'incidents', 'Recent security incidents', { p: 'ManageGuild' });
-d('security', 'security', 'approvebot', 'Approve a bot ID to be added', { p: 'Administrator', risk: true, o: 'botid:s!' });
+
+
+// ── staff hierarchy, security, verification, backups, afk, giveaways (rank: t = hard tier, g = delegated tier) ──
+const TIERS = ['extra_owner', 'trusted_mod', 'extra_mod'], PUNISH = ['ban', 'kick', 'strip', 'quarantine'], GUARD_KEYS = Object.keys(GUARDS);
+d('staff', 'staff', 'panel', 'Interactive staff & trust panel', { t: 1, e: true });
+d('staff', 'trust', 'trust', 'Add/remove a user or role in a staff tier', { t: 1, risk: true, o: 'tier:s!,user:u,role:r,remove:b', ax: axis({ tier: TIERS, remove: [false, true] }) });
+d('security', 'dashboard', 'dashboard', 'Interactive control dashboard', { t: 1, e: true });
+d('security', 'antinuke', 'panel', 'Anti-Nuke dashboard tab', { t: 1, e: true });
+d('security', 'antinuke', 'toggle', 'Turn anti-nuke on/off', { t: 1, risk: true, o: 'enabled:b!', ax: axis({ enabled: [true, false] }) });
+d('security', 'antinuke', 'threshold', 'Set a guard threshold (owner only)', { t: 0, risk: true, o: 'guard:s!,limit:i!,window_sec:i!', ax: axis({ guard: GUARD_KEYS, limit: range(0, 25), window_sec: [5, 10, 20, 30, 60, 120, 300] }) });
+d('security', 'antinuke', 'punish', 'Set the punishment (owner only)', { t: 0, risk: true, o: 'action:s!', ax: axis({ action: PUNISH }) });
+d('security', 'antinuke', 'autorestore', 'Auto-restore from latest backup after an attack', { t: 1, risk: true, o: 'enabled:b!', ax: axis({ enabled: [true, false] }) });
+d('security', 'antinuke', 'whitelist', 'Whitelist a user/role from anti-nuke', { t: 1, risk: true, o: 'user:u,role:r,remove:b' });
+d('security', 'antinuke', 'incidents', 'Recent security incidents', { t: 1, e: true });
+d('security', 'antinuke', 'approvebot', 'Approve a bot ID to be added', { t: 1, risk: true, o: 'botid:s!' });
+d('security', 'antinuke', 'role', 'Set the quarantine role', { t: 1, risk: true, o: 'role:r!' });
+d('security', 'antinuke', 'quarantine', 'Quarantine a member (reversible)', { g: 2, risk: true, o: 'user:u!,reason:s', ax: axis({ reason: REASONS }) });
+d('security', 'antinuke', 'release', 'Release a quarantined member', { t: 1, risk: true, o: 'user:u!' });
+d('security', 'antinuke', 'lockdown', 'Emergency: lock every text channel', { t: 1, risk: true, cd: 30000, o: 'reason:s', ax: axis({ reason: REASONS }) });
+d('security', 'antinuke', 'recover', 'End lockdown and restore channels', { t: 1, risk: true, cd: 30000 });
+d('security', 'antiraid', 'panel', 'Anti-Raid dashboard tab', { t: 1, e: true });
+d('security', 'antiraid', 'toggle', 'Turn the join shield on/off', { t: 1, risk: true, o: 'enabled:b!', ax: axis({ enabled: [true, false] }) });
+d('security', 'antiraid', 'config', 'Tune surge/age/score/action', { t: 1, risk: true, o: 'joins:i,window_sec:i,min_age:i,score_at:i,action:s', ax: axis({ joins: range(2, 30), window_sec: [5, 10, 15, 30, 60], action: ['flag', 'quarantine', 'kick'] }) });
+d('security', 'antiraid', 'panic', 'Panic lockdown (lock channels, pause invites)', { t: 1, risk: true, cd: 30000 });
+d('security', 'antiraid', 'recover', 'Recover / unlock', { t: 1, risk: true, cd: 30000 });
+d('verification', 'verify', 'setup', 'Post the verification gate', { t: 1, risk: true, o: 'mode:s!,role:r!,channel:c,difficulty:s,failure:s,min_age:i,quarantine:r', ax: axis({ mode: ['button', 'captcha', 'hybrid'], difficulty: ['easy', 'medium', 'hard'], failure: ['silent', 'cooldown', 'quarantine', 'kick'], min_age: [1, 3, 7, 14, 30, 90] }) });
+d('verification', 'verify', 'status', 'Show verification config', { g: 2, e: true });
+d('verification', 'verify', 'override', 'Manually verify a member', { g: 2, risk: true, o: 'user:u!' });
+d('backups', 'backup', 'create', 'Snapshot roles, channels, overwrites, settings', { t: 1, risk: true, cd: 30000 });
+d('backups', 'backup', 'list', 'List snapshots', { t: 1, e: true });
+d('backups', 'backup', 'diff', 'Preview what a restore would add', { t: 1, o: 'id:i!' });
+d('backups', 'backup', 'restore', 'Restore missing items from a snapshot (owner only)', { t: 0, risk: true, cd: 60000, o: 'id:i!' });
+d('backups', 'backup', 'auto', 'Auto-backup interval in hours (0 = off)', { t: 1, risk: true, o: 'hours:i!', ax: axis({ hours: [0, 1, 3, 6, 12, 24, 48, 72, 168] }) });
+d('backups', 'backup', 'delete', 'Delete a snapshot', { t: 1, risk: true, o: 'id:i!' });
+d('afk', 'afk', 'set', 'Go AFK (mentions are logged and summarised)', { cd: 5000, o: 'reason:s' });
+d('afk', 'afk', 'clear', 'Clear someone else’s AFK', { g: 3, o: 'user:u!' });
+d('giveaways', 'giveaway', 'start', 'Start a giveaway', { g: 2, risk: true, o: 'prize:s!,minutes:i!,winners:i,role:r,min_level:i,bonus_role:r,bonus_entries:i,claim_hours:i,claim_channel:c', ax: axis({ minutes: [1, 5, 10, 30, 60, 180, 360, 720, 1440, 4320, 10080], winners: range(1, 10), min_level: [0, 1, 5, 10, 20, 30], bonus_entries: [1, 2, 3, 5], claim_hours: [0, 6, 24, 48, 72] }) });
+d('giveaways', 'giveaway', 'end', 'End a giveaway now', { g: 2, risk: true, o: 'message_id:s!' });
+d('giveaways', 'giveaway', 'reroll', 'Reroll winners', { g: 2, risk: true, o: 'message_id:s!,winners:i', ax: axis({ winners: range(1, 10) }) });
 
 // ── economy / shop / levels / aesthetics (Mimu) ──────────────────────────────
 d('economy', 'economy', 'balance', 'Check balance', { o: 'user:u' });
@@ -93,17 +122,11 @@ d('tickets', 'ticket', 'claim', 'Claim this ticket', { p: 'ManageMessages' });
 d('tickets', 'ticket', 'close', 'Close this ticket (saves transcript)', { p: 'ManageMessages', risk: true });
 d('tickets', 'ticket', 'transcript', 'Post a transcript of this ticket', { p: 'ManageMessages' });
 d('tickets', 'ticket', 'adduser', 'Add a user to this ticket', { p: 'ManageMessages', o: 'user:u!' });
-d('tickets', 'giveaway', 'start', 'Start a giveaway', { p: 'ManageGuild', risk: true, o: 'prize:s!,minutes:i!,winners:i,role:r,min_level:i', ax: axis({ minutes: [1, 5, 10, 30, 60, 180, 360, 720, 1440, 4320, 10080], winners: range(1, 10), min_level: [0, 1, 5, 10, 20, 30] }) });
-d('tickets', 'giveaway', 'end', 'End a giveaway now', { p: 'ManageGuild', risk: true, o: 'message_id:s!' });
-d('tickets', 'giveaway', 'reroll', 'Reroll winners', { p: 'ManageGuild', risk: true, o: 'message_id:s!,winners:i', ax: axis({ winners: range(1, 10) }) });
 
 // ── admin utilities / invites ───────────────────────────────────────────────
 d('admin', 'admin', 'bulkrole', 'Add/remove a role for many members', { p: 'ManageRoles', risk: true, cd: 60000, o: 'action:s!,role:r!,filter:s', ax: axis({ action: ['add', 'remove'], filter: ['humans', 'bots', 'all'] }) });
 d('admin', 'admin', 'bulkchannel', 'Delete channels by name prefix', { p: 'ManageChannels', risk: true, cd: 60000, o: 'prefix:s!' });
 d('admin', 'admin', 'permaudit', 'Find dangerous permissions on roles', { p: 'ManageGuild' });
-d('admin', 'admin', 'backup', 'Snapshot roles/channels/overwrites', { p: 'Administrator', risk: true, cd: 30000 });
-d('admin', 'admin', 'backups', 'List snapshots', { p: 'Administrator' });
-d('admin', 'admin', 'backupdiff', 'Diff current server vs a snapshot', { p: 'Administrator', o: 'id:i!' });
 d('admin', 'admin', 'logchannel', 'Set the audit log channel', { p: 'ManageGuild', risk: true, o: 'channel:c!' });
 d('admin', 'invite', 'create', 'Create an invite (optionally granting roles / for one user)', { p: 'CreateInstantInvite', risk: true, cd: 5000, o: 'channel:c,role:r,target_user:u,max_uses:i,hours:i', ax: axis({ max_uses: [0, 1, 5, 10, 25, 50, 100], hours: [0, 1, 6, 12, 24, 72, 168] }) });
 

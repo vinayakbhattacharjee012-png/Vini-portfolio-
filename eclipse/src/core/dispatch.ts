@@ -1,7 +1,8 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, type Client, type Guild, type GuildMember, type GuildTextBasedChannel } from 'discord.js';
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags, type Client, type Guild, type GuildMember, type GuildTextBasedChannel } from 'discord.js';
 import { catalog } from '../registry/defs.js';
 import { Catalog, type Base, type Entry } from '../registry/catalog.js';
 import { audit } from './audit.js';
+import { authorize, staffTier } from '../modules/staff/tiers.js';
 import { loadModule } from './modules.js';
 import type { Deps, HCtx, Reply } from './types.js';
 
@@ -34,7 +35,7 @@ export async function exec(deps: Deps, x: ExecCtx, entry: Entry, a: Record<strin
   const { guild, actor } = x, gid = guild.id, uid = actor.id, key = entry.handlerKey;
   if ((x.depth ?? 0) > 0 && NO_NEST.has(key)) return '⛔ That entry cannot be nested.';
   if (entry.module !== 'core' && guildCfg(deps, gid).disabled?.includes(entry.module)) return `⛔ Module \`${entry.module}\` is disabled on this server.`;
-  if (entry.perms && !actor.permissions.has(entry.perms)) { audit(deps.store, deps.client, { guildId: gid, userId: uid, feature: entry.name, phase: 'deny', detail: 'missing permission' }); return '⛔ You lack the required permission for this action.'; }
+  if (!authorize(entry.base, staffTier(deps.store, guild, actor), !entry.perms || actor.permissions.has(entry.perms))) { audit(deps.store, deps.client, { guildId: gid, userId: uid, feature: entry.name, phase: 'deny', detail: 'missing permission/rank' }); return '⛔ Your permissions or staff rank do not allow this action.'; }
   const wait = deps.limiter.cooldown(`u:${gid}:${uid}:${key}`, entry.cooldownMs);
   if (wait) return `⏳ Cooldown: try again in ${(wait / 1000).toFixed(1)}s.`;
   if (entry.base.risk && !deps.limiter.bucket(`g:${gid}`, 20, 10_000)) return '⏳ This server is running consequential actions too fast. Slow down.';
@@ -43,6 +44,7 @@ export async function exec(deps: Deps, x: ExecCtx, entry: Entry, a: Record<strin
   const c: HCtx = {
     client: deps.client, guild, actor, me, store: deps.store, channel: x.channel, entry, a,
     member: (id) => guild.members.fetch(id).catch(() => null),
+    progress: async (t) => { if (x.interaction && (x.interaction.deferred || x.interaction.replied)) await x.interaction.editReply({ content: t, components: [] }).catch(() => {}); },
     confirm: (t) => (x.confirmed || !x.interaction ? Promise.resolve(!!x.confirmed) : confirmUI(x.interaction, t)),
   };
   try {
@@ -76,7 +78,7 @@ export async function respond(i: any, r: Reply) {
   if (!r) return;
   const o = typeof r === 'string' ? { content: r } : r;
   if (o.modal) return i.showModal(o.modal);
-  if (i.deferred || i.replied) { const { flags, ...rest } = o as any; return i.editReply({ components: [], ...rest }); }
+  if (i.deferred || i.replied) { const { flags, ...rest } = o as any; return i.editReply({ components: [], ...rest, ...((Number(flags) & MessageFlags.IsComponentsV2) ? { flags: MessageFlags.IsComponentsV2 } : {}) }); }
   return i.reply(o);
 }
 export function autoDefer(i: any, ephemeral = false) {

@@ -6,6 +6,8 @@ export type AxisVal = string | number | boolean;
 export interface Base {
   module: string; root: string; name: string; desc: string;
   perms: bigint; cd: number; opts: OptSpec[]; risk: boolean;
+  /** grant: lowest staff rank (0-3) that may use this without the Discord permission. tier: hard rank requirement. eph: ephemeral reply. */
+  grant?: number; tier?: number; eph?: boolean;
   axes: [string, AxisVal[]][]; ctx?: { type: 'user' | 'message'; label: string };
   handlerKey: string; size: number;
 }
@@ -13,7 +15,7 @@ export interface Entry {
   id: number; base: Base; vars: Record<string, AxisVal>;
   module: string; name: string; path: string; perms: bigint; cooldownMs: number; handlerKey: string;
 }
-export interface DefExtra { p?: string; cd?: number; o?: string; risk?: boolean; ax?: Record<string, AxisVal[]>; ctx?: Base['ctx'] }
+export interface DefExtra { g?: number; t?: number; e?: boolean; p?: string; cd?: number; o?: string; risk?: boolean; ax?: Record<string, AxisVal[]>; ctx?: Base['ctx'] }
 
 /** Option DSL: "user:u!,reason:s,feature:s!@" → name:type, `!` required, `@` autocomplete. */
 export function parseOpts(s = ''): OptSpec[] {
@@ -27,7 +29,7 @@ export function makeBase(module: string, root: string, name: string, desc: strin
   const perms = x.p ? (PermissionFlagsBits as Record<string, bigint>)[x.p] : 0n;
   if (perms === undefined) throw new Error(`unknown permission ${x.p}`);
   const axes = Object.entries(x.ax ?? {});
-  return { module, root, name, desc, perms, cd: x.cd ?? 1000, opts: parseOpts(x.o), risk: !!x.risk, axes, ctx: x.ctx,
+  return { module, root, name, desc, perms, cd: x.cd ?? 1000, opts: parseOpts(x.o), risk: !!x.risk, axes, ctx: x.ctx, grant: x.g, tier: x.t, eph: x.e,
     handlerKey: `${module}.${root}.${name}`, size: axes.reduce((n, [, v]) => n * v.length, 1) };
 }
 

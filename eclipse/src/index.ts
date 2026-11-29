@@ -9,6 +9,7 @@ import { startScheduler } from './core/scheduler.js';
 import type { Deps } from './core/types.js';
 import { registerCommands } from './core/register.js';
 import { createServer } from 'node:http';
+import { moduleOff, scopedClient } from './core/scope.js';
 
 const env = getEnv();
 if (!env.token) { console.error('DISCORD_TOKEN is not set. Copy .env.example to .env and fill it in.'); process.exit(1); }
@@ -27,7 +28,7 @@ if (process.env.PORT) createServer((_, r) => r.end('eclipse ok')).listen(Number(
 
 client.once('clientReady', async () => {
   if (process.env.AUTO_REGISTER_COMMANDS === '1') console.log(await registerCommands().catch((e) => `command registration failed: ${e.message}`));
-  for (const m of HOOK_MODULES) (await loadModule(m)).hook?.(deps);
+  for (const m of HOOK_MODULES) (await loadModule(m)).hook?.({ ...deps, client: scopedClient(client, m, deps.store) });
   startScheduler(deps);
   console.log(`Eclipse ready as ${client.user!.tag} · ${catalog.size.toLocaleString()} indexed entries · ${catalog.bases.length} handlers`);
 });
@@ -54,7 +55,7 @@ client.on('interactionCreate', async (i) => {
         if (!e) return void i.reply({ content: 'No such registry entry. Use `/eclipse search`.', flags: MessageFlags.Ephemeral });
         entry = e; args = await resolveRun(i.guild, e.base, e.vars, { user: a.user?.id, role: a.role?.id, channel: a.channel?.id, text: a.text, number: a.number, flag: a.flag });
       }
-      const stop = autoDefer(i);
+      const stop = autoDefer(i, !!entry.base.eph);
       const r = await exec(deps, { guild: i.guild, actor: i.member, channel: i.channel as any, interaction: i, depth: base.handlerKey === 'core.eclipse.run' ? 1 : 0 }, entry, args);
       stop(); return void (await respond(i, r));
     }
@@ -62,6 +63,7 @@ client.on('interactionCreate', async (i) => {
       const m = i.customId.split(':')[0];
       if (m === 'cf') return; // confirmation buttons are awaited inline
       const mod = await loadModule(m).catch(() => null);
+      if (i.guildId && moduleOff(deps.store, i.guildId, m)) return void i.reply({ content: `⛔ Module \`${m}\` is disabled on this server.`, flags: MessageFlags.Ephemeral });
       return void (await mod?.component?.(i, deps));
     }
   } catch (e) {

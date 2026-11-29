@@ -1,5 +1,6 @@
 import { EmbedBuilder, MessageFlags, type GuildMember, type PermissionResolvable, type User } from 'discord.js';
 import { checkTarget } from '../core/hierarchy.js';
+import { outranked, staffTier, TIER_NAMES } from './staff/tiers.js';
 import type { HCtx } from '../core/types.js';
 import type { Store } from '../storage/store.js';
 
@@ -21,7 +22,8 @@ export const botNeeds = (c: HCtx, p: PermissionResolvable) => (c.me.permissions.
 export async function target(c: HCtx, u: User): Promise<{ member: GuildMember | null; err?: string }> {
   const member = await c.member(u.id);
   if (!member) return { member: null };
-  const err = checkTarget(c.guild, c.actor, member);
+  const err = checkTarget(c.guild, c.actor, member), tt = staffTier(c.store, c.guild, member);
+  if (!err && outranked(staffTier(c.store, c.guild, c.actor), tt)) return { member, err: `Target holds an equal or higher staff rank (${TIER_NAMES[tt]}).` };
   return err ? { member, err } : { member };
 }
 
@@ -38,3 +40,10 @@ export const wallet = (s: Store, gid: string, uid: string): Wallet => s.get<Wall
 export const saveWallet = (s: Store, gid: string, uid: string, w: Wallet) => s.set('wallet', `${gid}:${uid}`, w);
 export const levelOf = (xp: number) => Math.floor(Math.sqrt(xp / 50));
 export const bumpScore = (s: Store, gid: string, game: string, uid: string, by = 1) => s.upd<Record<string, number>>('scores', `${gid}:${game}`, () => ({}), (v) => { v[uid] = (v[uid] ?? 0) + by; });
+
+/** User-supplied regex guard: length cap, no nested quantifiers (ReDoS), must compile. Returns the RegExp or an error string. */
+export function compileSafe(p: string, flags = 'i'): RegExp | string {
+  if (p.length > 80) return 'Pattern too long (max 80).';
+  if (/(\+|\*|\{\d*,?\d*\})\)?(\+|\*|\{)/.test(p)) return 'Pattern rejected: nested quantifiers can freeze the bot (ReDoS).';
+  try { return new RegExp(p, flags); } catch { return 'Invalid regex.'; }
+}

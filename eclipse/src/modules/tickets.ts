@@ -1,7 +1,6 @@
 import { ActionRowBuilder, AttachmentBuilder, ButtonBuilder, ButtonStyle, ChannelType, FileUploadBuilder, LabelBuilder, ModalBuilder, StringSelectMenuBuilder, TextInputBuilder, TextInputStyle, PermissionFlagsBits as P, type Guild, type TextChannel } from 'discord.js';
 import type { Deps, Handler, Module } from '../core/types.js';
-import { schedule } from '../core/scheduler.js';
-import { card, eph, levelOf, wallet } from './util.js';
+import { card, eph } from './util.js';
 
 const btn = (id: string, label: string, style = ButtonStyle.Secondary) => new ButtonBuilder().setCustomId(id).setLabel(label).setStyle(style);
 const ticketOf = (s: Deps['store'], chId: string) => s.get<any>('ticket', chId);
@@ -39,44 +38,9 @@ export const H: Record<string, Handler> = {
     if (!ticketOf(c.store, c.channel!.id)) return 'Not a ticket channel.';
     await (c.channel as TextChannel).permissionOverwrites.edit(c.a.user.id, { ViewChannel: true, SendMessages: true }); return `✅ Added ${c.a.user}.`;
   },
-  async 'giveaway.start'(c) {
-    const min = Math.min(10080, Math.max(1, Number(c.a.minutes))), end = Date.now() + min * 60_000, ch: any = c.channel;
-    const gw = { gid: c.guild.id, ch: ch.id, prize: String(c.a.prize).slice(0, 200), end, winners: Math.min(10, Math.max(1, Number(c.a.winners ?? 1))), role: c.a.role?.id, minLevel: Number(c.a.min_level ?? 0), entries: [] as string[], ended: false };
-    const msg = await ch.send({ embeds: [gwCard(gw)], components: [new ActionRowBuilder<ButtonBuilder>().addComponents(btn('tickets:gw', '🎉 Enter', ButtonStyle.Success))] });
-    c.store.set('giveaway', msg.id, gw); schedule({ client: c.client, store: c.store } as any, { at: end, kind: 'gwend', module: 'tickets', guildId: c.guild.id, data: { id: msg.id } });
-    return eph('🎉 Giveaway started.');
-  },
-  async 'giveaway.end'(c) { const r = await finish({ client: c.client, store: c.store } as any, String(c.a.message_id), c.guild.id); return r ?? 'No active giveaway with that message ID.'; },
-  async 'giveaway.reroll'(c) {
-    const g = c.store.get<any>('giveaway', String(c.a.message_id)); if (!g || g.gid !== c.guild.id || !g.ended) return 'Giveaway not found or not ended yet.';
-    const w = drawWinners(g.entries, Math.min(10, Number(c.a.winners ?? 1))); return w.length ? `🔁 New winner(s): ${w.map((x) => `<@${x}>`).join(', ')}` : 'No entries to draw from.';
-  },
 };
-const gwCard = (g: any) => card(`🎉 ${g.prize}`, `Ends <t:${Math.floor(g.end / 1000)}:R> · **${g.winners}** winner(s) · **${g.entries.length}** entries${g.role ? `\nRequires <@&${g.role}>` : ''}${g.minLevel ? `\nRequires level ${g.minLevel}+` : ''}`);
-
-/** Uniform unique draw (Fisher–Yates partial shuffle). */
-export function drawWinners(entries: string[], n: number, r: () => number = Math.random): string[] {
-  const a = [...new Set(entries)]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n);
-}
-async function finish(d: Deps, id: string, gid?: string) {
-  const g = d.store.get<any>('giveaway', id); if (!g || g.ended || (gid && g.gid !== gid)) return null;
-  g.ended = true; d.store.set('giveaway', id, g);
-  const w = drawWinners(g.entries, g.winners), ch: any = d.client.channels.cache.get(g.ch), msg = await ch?.messages.fetch(id).catch(() => null);
-  const text = w.length ? `🏆 ${w.map((x) => `<@${x}>`).join(', ')} won **${g.prize}**!` : `No valid entries for **${g.prize}**.`;
-  await msg?.edit({ embeds: [card(`🎉 ${g.prize} — ended`, text)], components: [] }); await ch?.send({ content: text, allowedMentions: { users: w } });
-  return text;
-}
-export const jobs: Module['jobs'] = { gwend: async (j, d) => void (await finish(d, j.data.id)) };
-
 export const component: Module['component'] = async (i, d) => {
   const [, kind, role, cat] = i.customId.split(':');
-  if (kind === 'gw') {
-    const g = d.store.get<any>('giveaway', i.message.id); if (!g || g.ended || Date.now() > g.end) return void i.reply(eph('This giveaway has ended.'));
-    if (g.role && !i.member.roles.cache.has(g.role)) return void i.reply(eph('You do not have the required role.'));
-    if (g.minLevel && levelOf(wallet(d.store, g.gid, i.user.id).xp) < g.minLevel) return void i.reply(eph(`You need level ${g.minLevel}.`));
-    if (g.entries.includes(i.user.id)) return void i.reply(eph('Already entered.'));
-    g.entries.push(i.user.id); d.store.set('giveaway', i.message.id, g); return void i.update({ embeds: [gwCard(g)] });
-  }
   if (kind === 'open' && i.isButton()) { // structured modal: text + select + image-only file upload
     return void i.showModal(new ModalBuilder().setCustomId(`tickets:modal:${role}:${cat}`).setTitle('Open a ticket').addLabelComponents(
       new LabelBuilder().setLabel('Subject').setTextInputComponent(new TextInputBuilder().setCustomId('subject').setStyle(TextInputStyle.Short).setMaxLength(100).setRequired(true)),

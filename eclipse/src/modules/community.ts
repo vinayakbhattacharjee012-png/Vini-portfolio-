@@ -18,7 +18,6 @@ export const H: Record<string, Handler> = {
   },
   async role(c) { const r = c.a.role; return { embeds: [card(r.name, `**ID:** ${r.id}\n**Members:** ${r.members.size}\n**Position:** ${r.position}\n**Color:** ${r.hexColor}\n**Mentionable:** ${r.mentionable}\n**Dangerous perms:** ${isDangerous(r) ? 'yes' : 'no'}`, r.color || 0x5865f2)] }; },
   async avatar(c) { const u = c.a.user ?? c.actor.user; return { embeds: [card(`${u.tag}`).setImage(u.displayAvatarURL({ size: 1024 }))] }; },
-  async afk(c) { c.store.set('afk', `${c.guild.id}:${c.actor.id}`, { reason: String(c.a.reason ?? 'AFK').slice(0, 200), ts: Date.now(), hits: [] }); return eph('💤 You are now AFK. I will summarise mentions when you return.'); },
   async poll(c) {
     const opts = String(c.a.options).split('|').map((s) => s.trim()).filter(Boolean).slice(0, 5);
     if (opts.length < 2) return 'Give 2–5 options separated by `|`.';
@@ -88,20 +87,6 @@ export const jobs: Module['jobs'] = {
 };
 
 export const hook: Module['hook'] = (d) => {
-  d.client.on('messageCreate', async (m: Message) => {
-    if (!m.inGuild() || m.author.bot) return;
-    const mine = d.store.get<any>('afk', `${m.guildId}:${m.author.id}`);
-    if (mine) {
-      d.store.del('afk', `${m.guildId}:${m.author.id}`);
-      const hits = mine.hits.slice(-10).map((h: any) => `• <@${h.by}>: ${h.text} ([jump](${h.url}))`).join('\n');
-      void m.reply({ content: `👋 Welcome back! AFK since <t:${Math.floor(mine.ts / 1000)}:R>. **${mine.hits.length}** mentions.${hits ? '\n' + hits : ''}`, allowedMentions: { parse: [] } });
-    }
-    for (const u of m.mentions.users.values()) {
-      const a = d.store.get<any>('afk', `${m.guildId}:${u.id}`); if (!a || u.id === m.author.id) continue;
-      a.hits.push({ by: m.author.id, text: m.content.slice(0, 80), url: m.url }); if (a.hits.length > 50) a.hits.shift(); d.store.set('afk', `${m.guildId}:${u.id}`, a);
-      void m.reply({ content: `💤 **${u.username}** is AFK: ${a.reason}`, allowedMentions: { parse: [] } });
-    }
-  });
   const sendCard = (m: GuildMember, kind: string) => { const w = gcfg<any>(d.store, m.guild.id, 'welcome', {})[kind]; const ch: any = w && m.guild.channels.cache.get(w.ch); if (ch?.isSendable()) void ch.send({ embeds: [welcomeCard(m, kind, w.msg)] }); };
   d.client.on('guildMemberAdd', (m) => sendCard(m, 'welcome'));
   d.client.on('guildMemberRemove', (m) => sendCard(m as GuildMember, 'leave'));

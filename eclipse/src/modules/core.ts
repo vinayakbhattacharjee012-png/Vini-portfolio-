@@ -3,7 +3,7 @@ import { MODULE_NAMES } from '../core/modules.js';
 import { catalog } from '../registry/defs.js';
 import type { HCtx, Handler } from '../core/types.js';
 import { DEFAULTS, type AmCfg } from './automod.js';
-import { cfgOf as secCfg } from './security.js';
+import { cfgOf as secCfg, saveSec } from './security/engine.js';
 import { card, eph, gcfg, setGcfg } from './util.js';
 
 const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;
@@ -11,7 +11,7 @@ interface Bundle { desc: string; modules: string[]; apply?: (c: HCtx) => string 
 export const BUNDLES: Record<string, Bundle> = {
   'automod-strict': { desc: 'Turn on every automod rule with tight thresholds', modules: ['automod'], apply: (c) => { const a: AmCfg = structuredClone(DEFAULTS); for (const r of Object.values(a.rules)) r.on = true; a.rules.spam.limit = 4; a.rules.mentions.limit = 4; a.rules.caps.limit = 60; a.esc = { timeout: 2, kick: 4, ban: 6 }; setGcfg(c.store, c.guild.id, 'automod', a); return 'All 8 automod rules ON (strict), escalation 2/4/6.'; } },
   'automod-relaxed': { desc: 'Only spam, invites and mass-mention rules, lenient thresholds', modules: ['automod'], apply: (c) => { const a: AmCfg = structuredClone(DEFAULTS); for (const k of ['spam', 'invites', 'mentions']) a.rules[k].on = true; a.rules.spam.limit = 8; a.rules.mentions.limit = 8; a.esc = { timeout: 4, kick: 8, ban: 14 }; setGcfg(c.store, c.guild.id, 'automod', a); return 'Spam/invites/mentions ON (relaxed).'; } },
-  'security-paranoid': { desc: 'Anti-nuke ON, every guard limit 2 per 10s', modules: ['security'], apply: (c) => { const s = secCfg(c.store, c.guild.id); s.on = true; for (const g of Object.values(s.limits)) { g.limit = 2; g.windowSec = 10; } setGcfg(c.store, c.guild.id, 'security', s); return 'Anti-nuke ON; all guards 2/10s.'; } },
+  'security-paranoid': { desc: 'Anti-nuke ON, every guard limit 2 per 10s', modules: ['security'], apply: (c) => { const s = secCfg(c.store, c.guild.id); s.on = true; for (const g of Object.values(s.limits)) { g.limit = 2; g.windowSec = 10; } saveSec(c.store, c.guild.id, s); return 'Anti-nuke ON; all guards 2/10s.'; } },
   'moderation-pack': { desc: 'Ban/kick/timeout/warn presets by reason × duration', modules: ['moderation'] },
   'economy-pack': { desc: 'Bet/transfer/slots presets for every amount', modules: ['economy'] },
   'game-pack': { desc: 'Toss, dice, trivia, Akinator, AniCatch presets', modules: ['games', 'akinator', 'anicatch'] },

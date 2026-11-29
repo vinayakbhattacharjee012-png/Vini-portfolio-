@@ -12,6 +12,8 @@ export interface HCtx {
   /** Ask the invoker to confirm via buttons. Auto-true inside an already-confirmed workflow. */
   confirm(text: string): Promise<boolean>;
   member(id: string): Promise<GuildMember | null>;
+  /** Update the in-flight reply with a progress line (long operations). */
+  progress(text: string): Promise<void>;
 }
 export type Handler = (c: HCtx) => Promise<Reply>;
 export interface Module {
@@ -24,3 +26,6 @@ export interface Module {
   jobs?: Record<string, (job: any, deps: Deps) => Promise<void>>;
 }
 export interface Deps { client: Client; store: Store; limiter: import('./limiter.js').Limiter }
+
+/** What helpers need when called from both gateway hooks (Deps) and slash handlers (HCtx). */
+export type Lite = Pick<Deps, 'client' | 'store'>;
