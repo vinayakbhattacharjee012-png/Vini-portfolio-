@@ -9,6 +9,8 @@ const icons = Object.fromEntries((['shield', 'radar'] as IconName[]).map((n) => 
 /** Fresh AttachmentBuilders each call (a builder is consumed on send). */
 export const iconFiles = () => (Object.keys(icons) as IconName[]).map((n) => new AttachmentBuilder(icons[n], { name: `${n}.png` }));
 
+/** One palette for every card, so all features look like one product. */
+export const THEME = { brand: 0x5865f2, ok: 0x57f287, warn: 0xfee75c, danger: 0xed4245, muted: 0x747f8d } as const;
 export const STATUS = { on: '🟢 Enabled', off: '⚫ Disabled', lock: '🔴 Lockdown Active', warn: '🟡 Attention' } as const;
 /** `> **Key:** value` status rows. */
 export const rows = (r: [string, string | number][]) => r.map(([k, v]) => `> **${k}:** ${v}`).join('\n');
@@ -26,14 +28,14 @@ export function panel(o: PanelOpts): V2Payload {
   let budget = LIMITS.text - 20; const take = (s: string) => { const t = clip(s, Math.max(0, budget)); budget -= t.length; return t; };
   const head = take(`## ${o.title}${o.badge ? `\n${o.badge}` : ''}`);
   const c = new ContainerBuilder();
-  if (o.accent !== undefined) c.setAccentColor(o.accent);
+  c.setAccentColor(o.accent ?? THEME.brand);
   const section = new SectionBuilder().addTextDisplayComponents(text(head));
   if (o.thumbnail === false) c.addTextDisplayComponents(text(head));
   else c.addSectionComponents(section.setThumbnailAccessory(new ThumbnailBuilder().setURL(`attachment://${o.icon ?? 'shield'}.png`)));
   c.addSeparatorComponents(sep());
   (o.body ?? []).forEach((b, i) => { if (i) c.addSeparatorComponents(sep(false)); c.addTextDisplayComponents(text(take(b))); });
   if (o.controls?.length) { c.addSeparatorComponents(sep()); c.addActionRowComponents(...o.controls); }
-  if (o.footer) c.addTextDisplayComponents(text(take(`-# ${o.footer}`)));
+  c.addTextDisplayComponents(text(take(`-# ${o.footer ?? 'Eclipse'}`)));
   return v2(c, o.thumbnail === false ? [] : iconFiles(), o.ephemeral);
 }
 
