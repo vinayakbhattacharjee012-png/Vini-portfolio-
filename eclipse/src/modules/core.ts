@@ -19,6 +19,11 @@ export const BUNDLES: Record<string, Bundle> = {
 const count = (mods: string[]) => catalog.bases.filter((b) => mods.includes(b.module)).reduce((n, b) => n + b.size, 0);
 
 export const H: Record<string, Handler> = {
+  async prefix(c) {
+    const v = String(c.a.value ?? '').trim();
+    if (!v || v.length > 5 || /[\s<@#&!]/.test(v)) return 'Prefix must be 1–5 characters with no spaces or mention symbols.';
+    c.store.set('cfg:prefix', c.guild.id, v); return `✅ Text prefix set to \`${v}\`. Example: \`${v}commands\``;
+  },
   async search(c) {
     const r = catalog.search(String(c.a.query), 15);
     return eph(r.length ? `Found ${r.length}:\n${r.map((e) => `\`${e.id}\` ${e.name}${e.base.risk ? ' ⚠️' : ''}`).join('\n')}\nRun with \`/eclipse run feature:<id>\`.` : 'No matches.');

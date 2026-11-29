@@ -178,6 +178,7 @@ d('core', 'eclipse', 'run', 'Run any registry entry/preset', { risk: true, o: 'f
 d('core', 'eclipse', 'stats', 'Registry index stats');
 d('core', 'eclipse', 'health', 'Latency, memory, registry, permission diagnostics', { p: 'ManageGuild' });
 d('core', 'eclipse', 'module', 'Enable/disable a module for this server', { p: 'ManageGuild', risk: true, o: 'name:s!,enabled:b!' });
+d('core', 'prefix', 'prefix', 'Set the text-command prefix (default e.)', { p: 'ManageGuild', risk: true, o: 'value:s!' });
 d('core', 'eclipse', 'bundle', 'List or apply preset bundles', { p: 'ManageGuild', risk: true, o: 'name:s,apply:b' });
 
 export const catalog = new Catalog([...B, ...extraBases(), ...quickBases()]);

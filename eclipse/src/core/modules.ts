@@ -13,6 +13,7 @@ const L: Record<string, () => Promise<Module>> = {
   giveaways: () => import('../modules/giveaways/index.js'),
   extra: () => import('../modules/extra/index.js'),
   quick: () => import('../modules/quick/index.js'),
+  prefix: () => import('../modules/prefix/index.js'),
   economy: () => import('../modules/economy.js'),
   tickets: () => import('../modules/tickets.js'),
   admin: () => import('../modules/admin.js'),
@@ -25,5 +26,5 @@ const L: Record<string, () => Promise<Module>> = {
 };
 export const MODULE_NAMES = Object.keys(L);
 /** Modules that must subscribe to gateway events at startup. */
-export const HOOK_MODULES = ['automod', 'community', 'security', 'afk', 'economy', 'ai', 'anicatch', 'quick'];
+export const HOOK_MODULES = ['automod', 'community', 'security', 'afk', 'economy', 'ai', 'anicatch', 'quick', 'prefix'];
 export const loadModule = (name: string) => { const f = L[name]; if (!f) throw new Error(`unknown module ${name}`); return f(); };
