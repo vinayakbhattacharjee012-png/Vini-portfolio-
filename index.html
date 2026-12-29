@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Vini — Developer &amp; Discord Community Builder</title>
+<title>Vini — Developer &amp; Project Portfolio</title>
 <link rel="canonical" href="https://vini-portfolio.onrender.com/" />
 <link rel="icon" href="logo-vini.png" type="image/png" />
 <meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)" />
@@ -11,14 +11,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Vini" />
 <meta property="og:url" content="https://vini-portfolio.onrender.com/" />
-<meta property="og:title" content="Vini — Developer · Discord Bots · Community Builder" />
+<meta property="og:title" content="Vini — Developer &amp; Project Portfolio" />
 <meta property="og:description" content="Developer building Discord bots and web projects. Explore ECLIPSE, Nova Network and selected work." />
 <meta property="og:image" content="https://vini-portfolio.onrender.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Vini: builder, community founder and creator" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Vini · Developer · Discord Bots · Community Builder" />
+<meta name="twitter:title" content="Vini — Developer &amp; Project Portfolio" />
 <meta name="twitter:description" content="Developer building Discord bots, community tools and digital projects." />
 <meta name="twitter:image" content="https://vini-portfolio.onrender.com/og.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vini","url":"https://vini-portfolio.onrender.com/","email":"mailto:vini.official.netops@gmail.com","jobTitle":"Developer","description":"Developer building Discord bots, community tools and digital projects."}</script>
@@ -1194,6 +1194,32 @@
   .brand i { animation: none; box-shadow: none; }
   .card:hover { transform: none; }
 
+
+  /* Final refinement: clear hierarchy, quieter controls and stronger project navigation. */
+  .project-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:auto; padding-top:8px; }
+  .project-actions .text-link { color:var(--muted); font-size:.88rem; text-decoration:none; padding:8px 2px; }
+  .project-actions .text-link:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+  .eclipse-details { margin-top:18px; }
+  .eclipse-details .card { min-height:0; }
+  .eclipse-actions { margin-top:20px; }
+  .about-text { max-width:68ch; }
+  .about-text p { line-height:1.85; }
+  .id-card { align-self:start; }
+  .card { box-shadow:none; }
+  .card:hover { border-color:var(--line); box-shadow:none; }
+  .nav-links a { transition:color .15s ease; }
+  .search-btn, .themes { display:none !important; }
+  .contact .mail-row { flex-wrap:wrap; }
+  .contact .mail { overflow-wrap:anywhere; }
+  footer .wrap { gap:14px; flex-wrap:wrap; }
+  @media (max-width:700px) {
+    .project-actions { align-items:stretch; }
+    .project-actions .cta { width:100%; justify-content:center; }
+    .eclipse-actions { display:grid; }
+    .contact .mail-row { align-items:stretch; }
+    .contact .mail-row .cta { text-align:center; }
+  }
+
 </style>
 <script>if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("loading");</script>
 </head>
@@ -1237,7 +1263,7 @@
     <div class="human-hero-copy">
       <p class="eyebrow">Hi, I'm Vini — I build things for online communities.</p>
       <h1>Developer working on Discord bots and web projects.</h1>
-      <p class="lede">I spend my time building and improving projects, learning how the pieces fit together, and making tools that are genuinely useful to the people who use them.</p>
+      <p class="lede">I build Discord bots and web products, work through the details behind them, and keep refining the experience until the tools feel clear, dependable and useful.</p>
       <div class="ctas">
         <a class="cta primary" href="#projects">View my projects</a>
         <a class="cta" href="#contact">Get in touch</a>
@@ -1258,14 +1284,14 @@
         <article class="card id-card reveal">
           <div class="avatar"><img class="avatar-img" src="logo-vini.png" alt="" width="256" height="256" decoding="async" /></div>
           <h3>Vini</h3>
-          <span class="role-line">Builder · Community founder · Creator</span>
+          <span class="role-line">Developer · Discord communities · Web projects</span>
           <span class="status"><i></i>Open to projects &amp; collabs</span>
           <a class="cta primary" href="#contact" style="margin-top:8px">Get in touch</a>
         </article>
         <div class="about-text reveal">
-          <p>I'm a developer and community builder focused on Discord bots, web projects and tools that make online communities easier to manage.</p>
-          <p>I work on projects including <strong>ECLIPSE</strong>, a Discord community management bot, alongside <strong>Nova Network</strong> and other bot projects. I also have experience managing and moderating large Discord communities, with a strong interest in server security and thoughtful product design.</p>
-          <p>I enjoy turning ideas into working products and continuously improving the systems behind them.</p>
+          <p>I'm Vini, a developer interested in building useful software for online communities. Most of my work sits around Discord bots, web platforms and the systems that connect them.</p>
+          <p><strong>ECLIPSE</strong> is my main project: a community management bot with moderation, protection and member-engagement tools. I'm also developing <strong>Nova Network</strong>, a platform for discovering and listing Discord servers and bots, and working on other bot projects including Velno.</p>
+          <p>I like understanding a problem properly, building a practical solution, testing the important paths and improving the details based on how people actually use it.</p>
         </div>
       </div>
     </div>
@@ -1276,33 +1302,33 @@
       <div class="sec-head reveal">
         <span class="eyebrow">Selected work</span>
         <h2>Projects</h2>
-        <p>A focused selection of Discord and web projects I'm building and developing.</p>
+        <p>A few projects that show what I build, what I'm learning and where I'm putting my time.</p>
       </div>
       <div class="grid">
         <article class="card reveal">
           <span class="kicker">Discord bot · Main project</span>
           <h3>ECLIPSE</h3>
-          <p>An all-in-one Discord community management bot focused on moderation, server protection and useful community tools.</p>
+          <p>My main Discord bot project, bringing moderation, server protection, verification, tickets and community utilities into one configurable system.</p>
           <div class="pills"><span class="pill">Moderation</span><span class="pill">Anti-raid</span><span class="pill">Verification</span><span class="pill">Tickets</span></div>
-          <a class="cta" href="#eclipse">Explore ECLIPSE</a>
+          <div class="project-actions"><a class="cta" href="#eclipse">View case study</a><a class="cta" href="https://eclipse-website-7ji0.onrender.com/" target="_blank" rel="noopener">Project website ↗</a><a class="text-link" href="https://github.com/vinayakbhattacharjee012-png/ECLIPSE-2.2" target="_blank" rel="noopener">Source repository ↗</a></div>
         </article>
         <article class="card reveal">
           <span class="kicker">Discord platform · In development</span>
           <h3>Nova Network</h3>
           <p>A Discord server and bot discovery platform designed around real Discord authentication and real server data.</p>
           <div class="pills"><span class="pill">Discord OAuth2</span><span class="pill">Listings</span><span class="pill">Web platform</span></div>
-          <a class="cta" href="https://nova-network-vd0k.onrender.com/" target="_blank" rel="noopener">Visit Nova Network ↗</a>
+          <div class="project-actions"><a class="cta" href="https://nova-network-vd0k.onrender.com/" target="_blank" rel="noopener">Visit project ↗</a><a class="text-link" href="https://github.com/vinayakbhattacharjee012-png/Nova-NETWORK" target="_blank" rel="noopener">Source repository ↗</a></div>
         </article>
         <article class="card reveal">
           <span class="kicker">Discord bot</span>
           <h3>Velno</h3>
-          <p>A multi-purpose Discord bot project focused on bringing practical community features together.</p>
+          <p>A multi-purpose Discord bot project exploring practical tools for everyday server management and member experience.</p>
           <div class="pills"><span class="pill">Discord</span><span class="pill">Community tools</span></div>
         </article>
         <article class="card reveal">
           <span class="kicker">Discord bot</span>
           <h3>Nova</h3>
-          <p>A multi-purpose bot project with community-focused features such as verification, leveling and moderation utilities.</p>
+          <p>Another community-focused bot project, with work around verification, leveling and moderation utilities.</p>
           <div class="pills"><span class="pill">Verification</span><span class="pill">Leveling</span><span class="pill">Moderation</span></div>
         </article>
       </div>
@@ -1323,7 +1349,7 @@
           <h3>One bot. A more manageable community.</h3>
           <p>ECLIPSE brings everyday moderation, configurable protection and community engagement tools into a unified Discord experience. The goal is to reduce the need for disconnected bots while keeping controls clear for owners and staff.</p>
         </div>
-        <div class="pills"><span class="pill">Discord.js</span><span class="pill">Node.js</span><span class="pill">Supabase</span><span class="pill">Web dashboard</span></div>
+        <div class="pills"><span class="pill">Discord.js</span><span class="pill">Node.js</span><span class="pill">Supabase</span><span class="pill">Dashboard</span></div>
       </div>
       <div class="grid eclipse-grid">
         <article class="card reveal">
@@ -1358,8 +1384,16 @@
         </article>
       </div>
       <div class="eclipse-note reveal">
-        <b>Development approach</b>
-        <p>Prioritise permission safety, reliable persistence, understandable setup, low-latency responses and testing before release. Features are designed to work together without creating duplicate or confusing controls.</p>
+        <b>How I approach the build</b>
+        <p>I focus on clear command and setup flows, permission boundaries, dependable data handling and useful logs. Changes are tested before release, with attention to false positives, confusing configuration and duplicate controls.</p>
+      </div>
+      <div class="eclipse-details grid">
+        <article class="card reveal"><span class="kicker">Product thinking</span><h3>One coherent experience</h3><p>Commands, interactive panels and configuration should feel like parts of the same product—not separate features bolted together.</p></article>
+        <article class="card reveal"><span class="kicker">Engineering priorities</span><h3>Safety before shortcuts</h3><p>Permissions, persistence, error handling and operational visibility matter as much as the feature itself.</p></article>
+      </div>
+      <div class="project-actions eclipse-actions">
+        <a class="cta primary" href="https://eclipse-website-7ji0.onrender.com/" target="_blank" rel="noopener">Visit ECLIPSE website ↗</a>
+        <a class="cta" href="https://github.com/vinayakbhattacharjee012-png/ECLIPSE-2.2" target="_blank" rel="noopener">View source repository ↗</a>
       </div>
     </div>
   </section>
@@ -1392,7 +1426,6 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Vini</span>
-    <span class="hint">Psst: type <kbd>galaxy</kbd> anywhere</span>
     <span class="hint">vini.official.netops@gmail.com</span>
     <a href="#top">Back to top ↑</a>
   </div>
@@ -1401,7 +1434,7 @@
   <div class="search-panel">
     <div class="search-field">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="searchInput" type="search" placeholder="Search skills, projects, bots, payments…" autocomplete="off" spellcheck="false"
+      <input id="searchInput" type="search" placeholder="Search projects and sections…" autocomplete="off" spellcheck="false"
         role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list" />
       <button type="button" id="searchClose" aria-label="Close search">Esc</button>
     </div>
@@ -1968,7 +2001,7 @@
 
   // Skills: grouped boxes (data for search)
   try {
-    window.__skillCats = [{"id": "community", "code": "MOD", "name": "Community skills", "skills": ["Large-scale moderation", "Staff leadership", "Governance & treaties", "Multi-brand network"]}, {"id": "security", "code": "SEC", "name": "Security skills", "skills": ["Anti-nuke & raid defense", "Permission architecture", "Vault Account", "Raid simulation"]}, {"id": "process", "code": "AUT", "name": "Process skills", "skills": ["Automod tuning", "Case logs & appeals", "Bot testing"]}, {"id": "ai", "code": "PY", "name": "Bot & AI skills", "skills": ["Python Discord bots", "Button views & leveling", "Software projects design", "AI prototyping"]}, {"id": "creative", "code": "CUT", "name": "Creative skills", "skills": ["Highlight editing", "Beat-synced cutting", "Velocity curves", "Original soundtracks"]}];
+    window.__skillCats = [{"id": "community", "code": "MOD", "name": "Community skills", "skills": ["Large-scale moderation", "Staff leadership", "Governance & treaties", "Multi-brand network"]}, {"id": "security", "code": "SEC", "name": "Security skills", "skills": ["Anti-nuke & raid defense", "Permission architecture", "Vault Account", "Raid simulation"]}, {"id": "process", "code": "AUT", "name": "Process skills", "skills": ["Automod tuning", "Case logs & appeals", "Bot testing"]}, {"id": "development", "code": "DEV", "name": "Bot development", "skills": ["Discord bot development", "Interactive commands", "Software project design", "Feature testing"]}, {"id": "creative", "code": "CUT", "name": "Creative skills", "skills": ["Highlight editing", "Beat-synced cutting", "Velocity curves", "Original soundtracks"]}];
     window.__setSkillCat = function (id) { return document.querySelector('.skillrow[data-skill-box="' + id + '"]'); };
   } catch (e) {}
 
