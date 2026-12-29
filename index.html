@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Vini · Builder, Community Founder, Creator</title>
+<title>Vini · Developer & Discord Community Builder</title>
 <link rel="canonical" href="https://vini-portfolio.onrender.com/" />
 <link rel="icon" href="logo-vini.png" type="image/png" />
 <meta name="theme-color" content="#080b1a" media="(prefers-color-scheme: dark)" />
@@ -11,20 +11,20 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Vini" />
 <meta property="og:url" content="https://vini-portfolio.onrender.com/" />
-<meta property="og:title" content="Vini · I build health AI and run communities at scale" />
-<meta property="og:description" content="AI and software builder, Discord network founder, server security architect, video editor and gaming operations veteran." />
+<meta property="og:title" content="Vini · Developer · Discord Bots · Community Builder" />
+<meta property="og:description" content="Developer building Discord bots, community tools and digital projects." />
 <meta property="og:image" content="https://vini-portfolio.onrender.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Vini: builder, community founder and creator" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Vini · I build health AI and run communities at scale" />
-<meta name="twitter:description" content="AI and software builder, Discord network founder, server security architect, video editor and gaming operations veteran." />
+<meta name="twitter:title" content="Vini · Developer · Discord Bots · Community Builder" />
+<meta name="twitter:description" content="Developer building Discord bots, community tools and digital projects." />
 <meta name="twitter:image" content="https://vini-portfolio.onrender.com/og.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vini","url":"https://vini-portfolio.onrender.com/","email":"mailto:vini.official.netops@gmail.com","jobTitle":"AI & software builder, community founder","description":"AI and software builder, Discord network founder, server security architect, video editor and gaming operations veteran."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vini","url":"https://vini-portfolio.onrender.com/","email":"mailto:vini.official.netops@gmail.com","jobTitle":"AI & software builder, community founder","description":"Developer building Discord bots, community tools and digital projects."}</script>
 <meta name="claude:viewport-fit-sides" content="cover" />
 <meta name="robots" content="index,follow" />
-<meta name="description" content="Vini: AI and software builder, Discord network founder, server security architect, video editor and gaming operations veteran." />
+<meta name="description" content="Vini: Developer building Discord bots, community tools and digital projects." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
@@ -1090,6 +1090,29 @@
   .eyebrow { color: var(--star); }
   .kicker { color: var(--nebula); }
   ::selection { background: var(--star); color: #fff; }
+
+  /* Minimal portfolio refresh */
+  :root { --bg:#09090b; --surface:#111114; --surface-2:#18181d; --ink:#f4f4f5; --muted:#a1a1aa; --line:#27272a; --star:#8b5cf6; --nebula:#c4b5fd; --star-soft:rgba(139,92,246,.10); --nav-bg:rgba(9,9,11,.92); }
+  body { background:var(--bg); }
+  .hero .wrap { padding-block:76px 48px; }
+  .hero { background:var(--bg); }
+  .night, #sky, .orbit, .ticker, .progress, .scroll-cue { display:none !important; }
+  .hero-grid { display:block !important; }
+  .hero h1 { max-width:18ch; font-size:clamp(2.6rem,7vw,5rem); }
+  .rotator { background:none; color:var(--star); -webkit-text-fill-color:var(--star); animation:none; }
+  .stats { max-width:760px; margin-top:34px; }
+  section { padding-block:56px; }
+  .card { border-radius:12px; box-shadow:none; }
+  .card:hover { transform:translateY(-1px); }
+  .eclipse-intro { display:grid; grid-template-columns:1fr; gap:16px; padding:28px; }
+  .eclipse-intro h3 { font-size:1.5rem; margin:8px 0; }
+  .eclipse-intro p, .eclipse-note p { color:var(--muted); margin:0; max-width:75ch; }
+  .eclipse-note { margin-top:18px; padding:22px 24px; border-left:2px solid var(--star); background:var(--surface); }
+  .eclipse-note b { display:block; margin-bottom:8px; }
+  .eclipse-grid .card { min-height:220px; }
+  .cta { border-radius:8px; }
+  .brand i { animation:none; box-shadow:none; }
+  @media(max-width:650px) { .hero .wrap { padding-block:58px 36px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } section { padding-block:42px; } }
 </style>
 <script>if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("loading");</script>
 </head>
@@ -1105,10 +1128,10 @@
     <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#community">Discord work</a>
-      <a href="#process">How I work</a>
-      <a href="#ai">Projects</a>
-      <a href="#creative">Creative</a>
-      <a href="#advertise">Advertise</a>
+      <a href="#eclipse">ECLIPSE</a>
+      <a href="#projects">Projects</a>
+      
+      
       <a href="#contact">Contact</a>
     </div>
     <button class="search-btn" id="searchBtn" type="button" aria-label="Search the site" aria-haspopup="dialog">
@@ -1135,13 +1158,12 @@
    <div class="hero-grid">
     <div class="hero-copy">
     <div class="eyebrow">Builder · Community founder · Creator</div>
-    <h1>I build <span class="rotator" id="rotator">health AI</span><br />and run communities at scale.</h1>
+    <h1>I build <span class="rotator" id="rotator">Discord bots</span><br />and digital communities.</h1>
     <p class="lede">
-      I build <strong>health AI apps and Discord bots</strong>, and I keep big communities safe. I've moderated
-      servers with <strong>90,000 members</strong> and run the <strong>Galaxy network</strong>.
+      I design and build Discord bots, community systems and web projects. My focus is practical features, reliable infrastructure and clean user experiences.
     </p>
     <ul class="hero-tags" aria-label="What I do">
-      <li>Health AI</li><li>Discord bots</li><li>Server security</li>
+      <li>Discord bots</li><li>Server security</li>
     </ul>
     <div class="ctas">
       <a class="cta primary" href="#contact">Work with me</a>
@@ -1159,7 +1181,7 @@
         <span class="planet bottom"><a href="#security" style="--c: var(--danger)">Security</a></span>
       </div>
       <div class="orb o1">
-        <span class="planet"><a href="#ai" style="--c: var(--nebula)">AI</a></span>
+        <span class="planet"><a href="#projects" style="--c: var(--nebula)">Projects</a></span>
       </div>
       <div class="core" aria-hidden="true"><img class="core-img" src="logo-vini.png" alt="" width="256" height="256" decoding="async" /></div>
     </div>
@@ -1189,48 +1211,14 @@
           <a class="cta primary" href="#contact" style="margin-top:8px">Get in touch</a>
         </article>
         <div class="about-text reveal">
-          <p>I build things with AI and code, and I run the communities they're built for.</p>
-          <p>Right now I'm designing <strong>Polo</strong>, a health AI app with clinical safety guardrails, and writing Python Discord bots like <strong>Nova 3.0 Ultimate</strong>. I founded the <strong>Galaxy network</strong>, five community brands with 1.5k–2k members, and I've moderated servers as big as <strong>90,000 members</strong>, so security and good moderation are close to my heart.</p>
-          <p>Away from the keyboard I cut European football highlight edits to soundtracks I make myself.</p>
+          <p>I'm a developer and community builder focused on Discord bots, web projects and tools that make online communities easier to manage.</p>
+          <p>I work on projects including <strong>ECLIPSE</strong>, a Discord community management bot, alongside <strong>Nova Network</strong> and other bot projects. I also have experience managing and moderating large Discord communities, with a strong interest in server security and thoughtful product design.</p>
+          <p>I enjoy turning ideas into working products and continuously improving the systems behind them.</p>
         </div>
       </div>
     </div>
     <div class="wrap">
-      <figure class="diagram span reveal system">
-        <div class="diagram-scroll">
-          <svg viewBox="0 0 900 330" role="img" aria-label="System map: Vini at the centre, linked to Discord moderation, security, Nova bots, testing, the Galaxy network and AI products.">
-            <defs><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker></defs>
-            <line class="edge flow" x1="450" y1="165" x2="210" y2="70" marker-end="url(#arrS)" />
-            <line class="edge flow teal" x1="450" y1="165" x2="450" y2="60" marker-end="url(#arrS)" />
-            <line class="edge flow" x1="450" y1="165" x2="690" y2="70" marker-end="url(#arrS)" />
-            <line class="edge flow teal" x1="450" y1="165" x2="210" y2="260" marker-end="url(#arrS)" />
-            <line class="edge flow" x1="450" y1="165" x2="690" y2="260" marker-end="url(#arrS)" />
-            <line class="edge dashed" x1="450" y1="165" x2="450" y2="290" />
-            <circle cx="450" cy="165" r="52" style="fill: var(--surface)" />
-            <circle class="hub" cx="450" cy="165" r="52" />
-            <text class="t-title" x="450" y="160" text-anchor="middle">Vini</text>
-            <text class="t-sub" x="450" y="178" text-anchor="middle">builder · founder</text>
-            <rect class="node hot" x="90" y="40" width="240" height="60" rx="12" />
-            <text class="t-title" x="210" y="66" text-anchor="middle">Discord moderation</text>
-            <text class="t-sub" x="210" y="84" text-anchor="middle">90k-member server · automod</text>
-            <rect class="node" x="330" y="20" width="240" height="60" rx="12" />
-            <text class="t-title" x="450" y="46" text-anchor="middle">Nova 3.0 bots</text>
-            <text class="t-sub" x="450" y="64" text-anchor="middle">verify · level · anti-spam</text>
-            <rect class="node" x="570" y="40" width="240" height="60" rx="12" />
-            <text class="t-title" x="690" y="66" text-anchor="middle">Security layers</text>
-            <text class="t-sub" x="690" y="84" text-anchor="middle">8 bots · Vault Account</text>
-            <rect class="node cool" x="90" y="230" width="240" height="60" rx="12" />
-            <text class="t-title" x="210" y="256" text-anchor="middle">Testing &amp; flows</text>
-            <text class="t-sub" x="210" y="274" text-anchor="middle">sandbox · attack tests</text>
-            <rect class="node cool" x="570" y="230" width="240" height="60" rx="12" />
-            <text class="t-title" x="690" y="256" text-anchor="middle">Galaxy network</text>
-            <text class="t-sub" x="690" y="274" text-anchor="middle">5 brands · 1.5k–2k members</text>
-            <rect class="node" x="330" y="290" width="240" height="32" rx="16" />
-            <text class="t-title" x="450" y="311" text-anchor="middle">Health AI &amp; web products</text>
-          </svg>
-        </div>
-        <figcaption><b>How it all connects.</b> Moderation and security feed the bots, every bot is tested before it goes live, and the Galaxy network is where it all runs.</figcaption>
-      </figure>
+>
     </div>
   </section>
 
@@ -1248,7 +1236,7 @@
       <div class="grid">
         <article class="card reveal">
           <span class="kicker">Founder &amp; director</span>
-          <h3>The Galaxy network</h3>
+          <h3>The Discord communities</h3>
           <p>A multi-brand Discord ecosystem of 1.5k–2k members.</p>
           <div class="pills">
             <a class="pill" href="https://discord.gg/JJkyD2Rhc" target="_blank" rel="noopener">Galaxy Empire ↗</a><span class="pill">Galaxy Studios</span><span class="pill">Galaxy Ad Solutions</span>
@@ -1519,7 +1507,7 @@
             <rect class="node cool" x="60" y="142" width="780" height="38" rx="10" /><text class="t-title" x="450" y="166" text-anchor="middle">Bots I build · Python, verification, leveling, anti-spam</text>
             <rect class="node" x="60" y="100" width="780" height="36" rx="10" /><text class="t-title" x="450" y="123" text-anchor="middle">Testing · sandbox, attack simulation, pass / fail loop</text>
             <rect class="node" x="60" y="60" width="780" height="34" rx="10" /><text class="t-title" x="450" y="82" text-anchor="middle">Deploy &amp; monitor · Render, UptimeRobot, live alerts</text>
-            <rect class="node hot" x="60" y="18" width="780" height="34" rx="10" /><text class="t-title" x="450" y="40" text-anchor="middle">AI products · Health AI design, web prototypes</text>
+            <rect class="node hot" x="60" y="18" width="780" height="34" rx="10" /><text class="t-title" x="450" y="40" text-anchor="middle">AI products · Product design, web prototypes</text>
             <path class="edge flow" d="M450,286 L450,262" marker-end="url(#arrST)" />
             <defs><marker id="arrST" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker></defs>
           </svg>
@@ -1549,175 +1537,96 @@
     </div>
   </section>
 
-  <!-- AI & SOFTWARE -->
-  <section id="ai">
+  <!-- PROJECTS -->
+  <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">AI &amp; software development</span>
-        <h2>Products, bots and prototypes</h2>
-        <p>From a health AI app with safety guardrails to a Discord bot running in live communities.</p>
+        <span class="eyebrow">Selected work</span>
+        <h2>Projects</h2>
+        <p>A focused selection of Discord and web projects I'm building and developing.</p>
       </div>
-      <div class="skillrow reveal" data-skill-box="ai" aria-label="Bot &amp; AI skills"><div class="skb"><code>PY</code><b>Python Discord bots</b><span>Nova 3.0 Ultimate</span></div><div class="skb"><code>UI</code><b>Button views &amp; leveling</b><span>Verification, XP</span></div><div class="skb"><code>AI</code><b>Health AI design</b><span>Safety guardrails</span></div><div class="skb"><code>TLS</code><b>AI prototyping</b><span>Bolt · Lovable · Replit</span></div></div>
-
       <div class="grid">
         <article class="card reveal">
-          <span class="kicker">Product · in progress</span>
-          <h3>Polo, a health AI app</h3>
-          <p>Designing and building Polo, a health AI application focused on structured wellness workflows and clinical safety guardrails.</p>
-          <div class="pills"><span class="pill">Wellness workflows</span><span class="pill">Safety guardrails</span><span class="pill">Product design</span></div>
+          <span class="kicker">Discord bot · Main project</span>
+          <h3>ECLIPSE</h3>
+          <p>An all-in-one Discord community management bot focused on moderation, server protection and useful community tools.</p>
+          <div class="pills"><span class="pill">Moderation</span><span class="pill">Anti-raid</span><span class="pill">Verification</span><span class="pill">Tickets</span></div>
+          <a class="cta" href="#eclipse">Explore ECLIPSE</a>
         </article>
         <article class="card reveal">
-          <span class="kicker">Python · live</span>
-          <h3>Nova 3.0 Ultimate</h3>
-          <p>A multi-purpose Python Discord bot running across live communities.</p>
-          <ul>
-            <li>Interactive verification views</li>
-            <li>Leveling progression</li>
-            <li>Anti-spam protection</li>
-            <li>AFK tracking</li>
-          </ul>
+          <span class="kicker">Discord platform · In development</span>
+          <h3>Nova Network</h3>
+          <p>A Discord server and bot discovery platform designed around real Discord authentication and real server data.</p>
+          <div class="pills"><span class="pill">Discord OAuth2</span><span class="pill">Listings</span><span class="pill">Web platform</span></div>
+          <a class="cta" href="https://nova-network-vd0k.onrender.com/" target="_blank" rel="noopener">Visit Nova Network ↗</a>
         </article>
         <article class="card reveal">
-          <span class="kicker">Web</span>
-          <h3>Full-stack AI prototyping</h3>
-          <p>Shipping rapid web prototypes and UI architectures, including <strong>Apex Sports Hub</strong>.</p>
-          <div class="pills">
-            <span class="pill">Bolt.new</span><span class="pill">Manus.space</span><span class="pill">Base44</span>
-            <span class="pill">Lovable</span><span class="pill">Replit Agent</span><span class="pill">Google AI Studio</span><span class="pill">Claude Pro</span>
-          </div>
+          <span class="kicker">Discord bot</span>
+          <h3>Velno</h3>
+          <p>A multi-purpose Discord bot project focused on bringing practical community features together.</p>
+          <div class="pills"><span class="pill">Discord</span><span class="pill">Community tools</span></div>
         </article>
         <article class="card reveal">
-          <span class="kicker">Ops</span>
-          <h3>Deployment &amp; monitoring</h3>
-          <p>Deploying live services on Render and tracking uptime and latency alerts through UptimeRobot.</p>
-          <div class="pills"><span class="pill">Render</span><span class="pill">UptimeRobot</span></div>
+          <span class="kicker">Discord bot</span>
+          <h3>Nova</h3>
+          <p>A multi-purpose bot project with community-focused features such as verification, leveling and moderation utilities.</p>
+          <div class="pills"><span class="pill">Verification</span><span class="pill">Leveling</span><span class="pill">Moderation</span></div>
         </article>
-
-        <figure class="diagram span reveal">
-          <div class="diagram-scroll">
-            <svg viewBox="0 0 780 210" role="img" aria-label="Shipping loop: prototype with AI builders, deploy on Render, monitor with UptimeRobot, get alerts on downtime or latency, then fix and redeploy.">
-              <defs>
-                <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z" /></marker>
-                <marker id="arrAh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker>
-              </defs>
-              <rect class="node hot" x="10" y="40" width="160" height="66" rx="10" />
-              <text class="t-title" x="90" y="68" text-anchor="middle">Prototype</text>
-              <text class="t-sub" x="90" y="88" text-anchor="middle">Bolt · Lovable · Replit</text>
-
-              <rect class="node" x="210" y="40" width="160" height="66" rx="10" />
-              <text class="t-title" x="290" y="68" text-anchor="middle">Deploy</text>
-              <text class="t-sub" x="290" y="88" text-anchor="middle">Render</text>
-
-              <rect class="node cool" x="410" y="40" width="160" height="66" rx="10" />
-              <text class="t-title" x="490" y="68" text-anchor="middle">Monitor</text>
-              <text class="t-sub" x="490" y="88" text-anchor="middle">UptimeRobot checks</text>
-
-              <rect class="node" x="610" y="40" width="160" height="66" rx="10" />
-              <text class="t-title" x="690" y="68" text-anchor="middle">Alert</text>
-              <text class="t-sub" x="690" y="88" text-anchor="middle">downtime · latency</text>
-
-              <line class="edge flow" x1="170" y1="73" x2="206" y2="73" marker-end="url(#arrAh)" />
-              <text class="t-edge" x="190" y="30" text-anchor="middle">ship</text>
-              <line class="edge flow teal" x1="370" y1="73" x2="406" y2="73" marker-end="url(#arrA)" />
-              <text class="t-edge" x="390" y="30" text-anchor="middle">live</text>
-              <line class="edge flow" x1="570" y1="73" x2="606" y2="73" marker-end="url(#arrAh)" />
-              <text class="t-edge" x="590" y="30" text-anchor="middle">issue</text>
-
-              <path class="edge flow" d="M690,106 C690,190 90,190 90,110" marker-end="url(#arrAh)" />
-              <text class="t-edge" x="390" y="178" text-anchor="middle">fix &amp; redeploy</text>
-            </svg>
-          </div>
-          <figcaption><b>The shipping loop.</b> Prototypes go live on Render, UptimeRobot watches uptime and latency, and alerts feed straight back into the next fix.</figcaption>
-        </figure>
-
-        <figure class="diagram span reveal">
-          <div class="diagram-scroll">
-            <svg viewBox="0 0 780 250" role="img" aria-label="Nova 3.0 Ultimate flow: a new member joins, passes an interactive verification view, then the leveling, anti-spam and AFK modules run for verified members.">
-              <defs>
-                <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z" /></marker>
-                <marker id="arrBh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker>
-              </defs>
-              <rect class="node" x="10" y="92" width="140" height="66" rx="10" />
-              <text class="t-title" x="80" y="120" text-anchor="middle">New member</text>
-              <text class="t-sub" x="80" y="140" text-anchor="middle">joins the server</text>
-
-              <rect class="node hot" x="210" y="92" width="170" height="66" rx="10" />
-              <text class="t-title" x="295" y="120" text-anchor="middle">Verification view</text>
-              <text class="t-sub" x="295" y="140" text-anchor="middle">interactive button</text>
-
-              <line class="edge flow" x1="150" y1="125" x2="206" y2="125" marker-end="url(#arrBh)" />
-              <text class="t-edge" x="178" y="114" text-anchor="middle">joins</text>
-
-              <rect class="node cool" x="460" y="12" width="160" height="58" rx="10" />
-              <text class="t-title" x="540" y="37" text-anchor="middle">Leveling</text>
-              <text class="t-sub" x="540" y="55" text-anchor="middle">progression for activity</text>
-
-              <rect class="node cool" x="460" y="96" width="160" height="58" rx="10" />
-              <text class="t-title" x="540" y="121" text-anchor="middle">Anti-spam</text>
-              <text class="t-sub" x="540" y="139" text-anchor="middle">stops message floods</text>
-
-              <rect class="node cool" x="460" y="180" width="160" height="58" rx="10" />
-              <text class="t-title" x="540" y="205" text-anchor="middle">AFK tracking</text>
-              <text class="t-sub" x="540" y="223" text-anchor="middle">away status for members</text>
-
-              <path class="edge flow teal" d="M380,125 C420,125 420,41 456,41" marker-end="url(#arrB)" />
-              <line class="edge flow teal" x1="380" y1="125" x2="456" y2="125" marker-end="url(#arrB)" />
-              <path class="edge flow teal" d="M380,125 C420,125 420,209 456,209" marker-end="url(#arrB)" />
-              <text class="t-edge" x="420" y="88" text-anchor="middle">verified</text>
-
-              <text class="t-edge" x="700" y="45" text-anchor="middle">Nova 3.0</text>
-              <text class="t-edge" x="700" y="129" text-anchor="middle">Ultimate</text>
-              <text class="t-edge" x="700" y="213" text-anchor="middle">modules</text>
-              <line class="edge dashed" x1="640" y1="20" x2="640" y2="230" />
-            </svg>
-          </div>
-          <figcaption><b>How Nova 3.0 Ultimate handles a member.</b> Everyone passes the verification view first; after that the leveling, anti-spam and AFK modules run alongside each other.</figcaption>
-        </figure>
       </div>
-      <figure class="diagram span reveal">
-        <div class="diagram-scroll">
-          <svg viewBox="0 0 900 140" role="img" aria-label="Health AI product flow: idea, design, safety guardrails, prototype, test with real users, launch.">
-            <rect class="node" x="10" y="40" width="130" height="60" rx="10" /><text class="t-title" x="75" y="66" text-anchor="middle">Idea</text><text class="t-sub" x="75" y="84" text-anchor="middle">health problem</text>
-            <rect class="node" x="170" y="40" width="130" height="60" rx="10" /><text class="t-title" x="235" y="66" text-anchor="middle">Design</text><text class="t-sub" x="235" y="84" text-anchor="middle">wellness workflows</text>
-            <rect class="node hot" x="330" y="40" width="150" height="60" rx="10" /><text class="t-title" x="405" y="66" text-anchor="middle">Safety</text><text class="t-sub" x="405" y="84" text-anchor="middle">clinical guardrails</text>
-            <rect class="node" x="510" y="40" width="130" height="60" rx="10" /><text class="t-title" x="575" y="66" text-anchor="middle">Prototype</text><text class="t-sub" x="575" y="84" text-anchor="middle">AI-built, fast</text>
-            <rect class="node cool" x="670" y="40" width="110" height="60" rx="10" /><text class="t-title" x="725" y="66" text-anchor="middle">Test</text><text class="t-sub" x="725" y="84" text-anchor="middle">real users</text>
-            <rect class="node hot" x="810" y="40" width="80" height="60" rx="10" /><text class="t-title" x="850" y="66" text-anchor="middle">Launch</text>
-            <line class="edge flow" x1="140" y1="70" x2="166" y2="70" marker-end="url(#arrHA)" />
-            <line class="edge flow" x1="300" y1="70" x2="326" y2="70" marker-end="url(#arrHA)" />
-            <line class="edge flow teal" x1="480" y1="70" x2="506" y2="70" marker-end="url(#arrHA)" />
-            <line class="edge flow" x1="640" y1="70" x2="666" y2="70" marker-end="url(#arrHA)" />
-            <line class="edge flow teal" x1="780" y1="70" x2="806" y2="70" marker-end="url(#arrHA)" />
-            <defs><marker id="arrHA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker></defs>
-          </svg>
+    </div>
+  </section>
+
+  <!-- ECLIPSE FEATURE -->
+  <section id="eclipse">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Featured project · Discord</span>
+        <h2>ECLIPSE — Beyond Ordinary.</h2>
+        <p>A community management and protection bot built to help Discord server owners manage, secure and grow their communities from one place.</p>
+      </div>
+      <div class="eclipse-intro card reveal">
+        <div>
+          <span class="kicker">Core vision</span>
+          <h3>One bot. A more manageable community.</h3>
+          <p>ECLIPSE brings everyday moderation, configurable protection and community engagement tools into a unified Discord experience. The goal is to reduce the need for disconnected bots while keeping controls clear for owners and staff.</p>
         </div>
-        <figcaption><b>How a health AI product gets built.</b> Safety guardrails come before the prototype, not after, and every product is tested before launch.</figcaption>
-      </figure>
-      <div class="specs reveal" aria-label="Project details">
-        <article class="spec">
-          <header><span class="kicker">App · in progress</span><h3>Polo</h3></header>
-          <dl><dt>What it is</dt><dd>A health AI app for structured wellness workflows.</dd>
-          <dt>Built for</dt><dd>Safety first: clinical safety guardrails are part of the design.</dd>
-          <dt>Stage</dt><dd>Product design and build</dd></dl>
+        <div class="pills"><span class="pill">Discord.js</span><span class="pill">Node.js</span><span class="pill">Supabase</span><span class="pill">Web dashboard</span></div>
+      </div>
+      <div class="grid eclipse-grid">
+        <article class="card reveal">
+          <span class="kicker">01 · Moderation</span><h3>Staff tools</h3>
+          <p>Tools for handling common server rule violations and keeping a consistent moderation workflow.</p>
+          <ul><li>Kick, ban and timeout actions</li><li>Message cleanup and purge tools</li><li>Warnings and moderation records</li><li>Configurable staff permissions</li></ul>
         </article>
-        <article class="spec">
-          <header><span class="kicker">Discord bot · live</span><h3>Nova 3.0 Ultimate</h3></header>
-          <dl><dt>What it is</dt><dd>A multi-purpose Python bot for live communities.</dd>
-          <dt>Features</dt><dd>Verification views, leveling, anti-spam and AFK tracking.</dd>
-          <dt>Stage</dt><dd>Running in live servers</dd></dl>
+        <article class="card reveal">
+          <span class="kicker">02 · Server protection</span><h3>Automod &amp; anti-raid</h3>
+          <p>Configurable safeguards designed to help staff respond to spam, suspicious activity and coordinated disruption.</p>
+          <ul><li>Automated message-rule enforcement</li><li>Raid and join-spike protection</li><li>Anti-nuke safeguards and trusted-role controls</li><li>Action logging for review</li></ul>
         </article>
-        <article class="spec">
-          <header><span class="kicker">Website · prototype</span><h3>Apex Sports Hub</h3></header>
-          <dl><dt>What it is</dt><dd>A sports web app prototype.</dd>
-          <dt>Built with</dt><dd>AI-assisted builders, shipped as a fast web prototype.</dd>
-          <dt>Stage</dt><dd>Prototype</dd></dl>
+        <article class="card reveal">
+          <span class="kicker">03 · Member experience</span><h3>Verification &amp; onboarding</h3>
+          <p>Give new members a clear entry process and help staff manage access to the community.</p>
+          <ul><li>Button-based verification</li><li>Captcha-style verification flows</li><li>Role and channel access configuration</li><li>Customisable welcome experience</li></ul>
         </article>
-        <article class="spec">
-          <header><span class="kicker">Website · live</span><h3>This portfolio</h3></header>
-          <dl><dt>What it is</dt><dd>This site: one page with search, diagrams and a contact flow.</dd>
-          <dt>Hosting</dt><dd>Static site on Render, updated straight from GitHub.</dd>
-          <dt>Stage</dt><dd>Live</dd></dl>
+        <article class="card reveal">
+          <span class="kicker">04 · Community systems</span><h3>Tickets &amp; engagement</h3>
+          <p>Useful systems that support member interaction and reduce repetitive staff work.</p>
+          <ul><li>Configurable ticket panels</li><li>Leveling and XP progression</li><li>Giveaways and polls</li><li>AFK and utility commands</li></ul>
         </article>
+        <article class="card reveal">
+          <span class="kicker">05 · Visibility</span><h3>Logs &amp; administration</h3>
+          <p>Make important server activity easier to review and keep configuration organised.</p>
+          <ul><li>Moderation and event logs</li><li>Centralised server configuration</li><li>Setup flows for key modules</li><li>Clear status and operational checks</li></ul>
+        </article>
+        <article class="card reveal">
+          <span class="kicker">06 · Product experience</span><h3>Discord-native controls</h3>
+          <p>Keep important workflows close to where communities already communicate.</p>
+          <ul><li>Slash-command interface</li><li>Interactive embeds, buttons and menus</li><li>Guided setup and configuration panels</li><li>Dashboard support for server management</li></ul>
+        </article>
+      </div>
+      <div class="eclipse-note reveal">
+        <b>Development approach</b>
+        <p>Prioritise permission safety, reliable persistence, understandable setup, low-latency responses and testing before release. Features are designed to work together without creating duplicate or confusing controls.</p>
       </div>
     </div>
   </section>
@@ -1779,109 +1688,6 @@
           <figcaption><b>From raw footage to a finished edit.</b> Every cut lands on the music, and the music is written for the edit.</figcaption>
         </figure>
       </div>
-    </div>
-  </section>
-
-  <!-- ADVERTISE -->
-  <section id="advertise">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Galaxy Ad Solutions</span>
-        <h2>Advertise with me</h2>
-        <p>Put your server, brand or project in front of the Galaxy network: 1.5k–2k members across five communities. Send an enquiry and I'll reply with options and rates.</p>
-      </div>
-
-      <div class="ad-stats reveal">
-        <div><b>1.5k–2k</b><span>members reached</span></div>
-        <div><b>5</b><span>community brands</span></div>
-        <div><b>₹ / Crypto</b><span>payment accepted</span></div>
-      </div>
-
-      <div class="grid ad-grid">
-        <article class="card ad reveal">
-          <span class="kicker">Option 1</span>
-          <h3>Announcement post</h3>
-          <p>Your ad posted in the network's announcement channels.</p>
-          <span class="rate">Rates on request</span>
-        </article>
-        <article class="card ad reveal">
-          <span class="kicker">Option 2</span>
-          <h3>Partnership</h3>
-          <p>An ongoing partnership between your community and the Galaxy network.</p>
-          <span class="rate">Rates on request</span>
-        </article>
-        <article class="card ad reveal">
-          <span class="kicker">Option 3</span>
-          <h3>Custom campaign</h3>
-          <p>A promotion planned around your launch, event or giveaway.</p>
-          <span class="rate">Rates on request</span>
-        </article>
-        <article class="card ad steps reveal">
-          <span class="kicker">How it works</span>
-          <ol>
-            <li><b>Send an enquiry</b> with the form below or by email.</li>
-            <li><b>Agree the details</b>: placement, timing and rate. I accept <b>INR</b> and <b>crypto</b>.</li>
-            <li><b>Your ad goes live</b> across the network.</li>
-          </ol>
-          <div class="pay"><span>Payment</span><span class="coin inr"><i>₹</i>INR</span><span class="coin crypto"><i>₿</i>Crypto</span></div>
-        </article>
-      </div>
-
-        <figure class="diagram span reveal">
-          <div class="diagram-scroll">
-            <svg viewBox="0 0 900 150" role="img" aria-label="Ad enquiry flow: send an enquiry, agree details, pay in INR or crypto, then the ad goes live.">
-              <defs><marker id="arrAd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker></defs>
-              <rect class="node hot" x="10" y="40" width="180" height="70" rx="12" /><text class="t-title" x="100" y="68" text-anchor="middle">1 · Enquiry</text><text class="t-sub" x="100" y="90" text-anchor="middle">form or email</text>
-              <rect class="node" x="240" y="40" width="180" height="70" rx="12" /><text class="t-title" x="330" y="68" text-anchor="middle">2 · Agree</text><text class="t-sub" x="330" y="90" text-anchor="middle">placement · timing · rate</text>
-              <rect class="node cool" x="470" y="40" width="180" height="70" rx="12" /><text class="t-title" x="560" y="68" text-anchor="middle">3 · Pay</text><text class="t-sub" x="560" y="90" text-anchor="middle">₹ INR or crypto</text>
-              <rect class="node hot" x="700" y="40" width="190" height="70" rx="12" /><text class="t-title" x="795" y="68" text-anchor="middle">4 · Live</text><text class="t-sub" x="795" y="90" text-anchor="middle">ad goes out</text>
-              <line class="edge flow" x1="190" y1="75" x2="236" y2="75" marker-end="url(#arrAd)" />
-              <line class="edge flow teal" x1="420" y1="75" x2="466" y2="75" marker-end="url(#arrAd)" />
-              <line class="edge flow" x1="650" y1="75" x2="696" y2="75" marker-end="url(#arrAd)" />
-            </svg>
-          </div>
-          <figcaption><b>From enquiry to live ad.</b> Four steps. Payment is taken in INR or crypto, and nothing goes live until the details are agreed.</figcaption>
-        </figure>
-      <form class="ad-form card reveal" id="adForm" name="advertise" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="advertise" />
-        <p hidden><label>Leave this empty <input name="bot-field" id="botField" /></label></p>
-        <h3>Ad enquiry</h3>
-        <div class="fields">
-          <label for="adName">Your name<input id="adName" name="name" required autocomplete="name" /></label>
-          <label for="adEmail">Your email<input id="adEmail" name="email" type="email" required autocomplete="email" /></label>
-          <label for="adBrand">Server, brand or project<input id="adBrand" name="brand" placeholder="e.g. my Discord server or Roblox group" /></label>
-          <label for="adType">What do you want to promote?
-            <select id="adType" name="type">
-              <option>Discord server</option>
-              <option>Roblox game or group</option>
-              <option>YouTube or content creator</option>
-              <option>Shop or service</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label for="adOption">Ad option
-            <select id="adOption" name="option">
-              <option>Announcement post</option>
-              <option>Partnership</option>
-              <option>Custom campaign</option>
-              <option>Not sure yet</option>
-            </select>
-          </label>
-          <label for="adPay">Pay with
-            <select id="adPay" name="payment">
-              <option>INR (₹)</option>
-              <option>Crypto</option>
-              <option>Not sure yet</option>
-            </select>
-          </label>
-          <label for="adBudget">Budget (optional)<input id="adBudget" name="budget" placeholder="e.g. ₹2,000 or crypto amount" /></label>
-          <label class="full" for="adMsg">Details<textarea id="adMsg" name="message" rows="4" placeholder="What you want to advertise and when"></textarea></label>
-        </div>
-        <div class="form-foot">
-          <button class="cta primary" type="submit" id="adSubmit">Send enquiry</button>
-          <span class="form-status" id="adStatus" role="status" aria-live="polite"></span>
-        </div>
-      </form>
     </div>
   </section>
 
@@ -2048,7 +1854,7 @@
 
 
   // Rotating word
-  var words = ["health AI", "Discord bots", "web prototypes", "defense grids", "highlight edits", "game servers"];
+  var words = ["Discord bot", "Discord bots", "web prototypes", "defense grids", "highlight edits", "game servers"];
   var rot = document.getElementById("rotator"), wi = 0;
   if (!reduce) setInterval(function () {
     rot.classList.add("out");
@@ -2495,7 +2301,7 @@
 
   // Skills: grouped boxes (data for search)
   try {
-    window.__skillCats = [{"id": "community", "code": "MOD", "name": "Community skills", "skills": ["Large-scale moderation", "Staff leadership", "Governance & treaties", "Multi-brand network"]}, {"id": "security", "code": "SEC", "name": "Security skills", "skills": ["Anti-nuke & raid defense", "Permission architecture", "Vault Account", "Raid simulation"]}, {"id": "process", "code": "AUT", "name": "Process skills", "skills": ["Automod tuning", "Case logs & appeals", "Bot testing"]}, {"id": "ai", "code": "PY", "name": "Bot & AI skills", "skills": ["Python Discord bots", "Button views & leveling", "Health AI design", "AI prototyping"]}, {"id": "creative", "code": "CUT", "name": "Creative skills", "skills": ["Highlight editing", "Beat-synced cutting", "Velocity curves", "Original soundtracks"]}];
+    window.__skillCats = [{"id": "community", "code": "MOD", "name": "Community skills", "skills": ["Large-scale moderation", "Staff leadership", "Governance & treaties", "Multi-brand network"]}, {"id": "security", "code": "SEC", "name": "Security skills", "skills": ["Anti-nuke & raid defense", "Permission architecture", "Vault Account", "Raid simulation"]}, {"id": "process", "code": "AUT", "name": "Process skills", "skills": ["Automod tuning", "Case logs & appeals", "Bot testing"]}, {"id": "ai", "code": "PY", "name": "Bot & AI skills", "skills": ["Python Discord bots", "Button views & leveling", "Software projects design", "AI prototyping"]}, {"id": "creative", "code": "CUT", "name": "Creative skills", "skills": ["Highlight editing", "Beat-synced cutting", "Velocity curves", "Original soundtracks"]}];
     window.__setSkillCat = function (id) { return document.querySelector('.skillrow[data-skill-box="' + id + '"]'); };
   } catch (e) {}
 
