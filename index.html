@@ -11,8 +11,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Vini" />
 <meta property="og:url" content="https://vini-portfolio.onrender.com/" />
-<meta property="og:title" content="Vini · Developer · Discord Bots · Community Builder" />
-<meta property="og:description" content="Developer building Discord bots, community tools and digital projects." />
+<meta property="og:title" content="Vini — Developer · Discord Bots · Community Builder" />
+<meta property="og:description" content="I build Discord bots, community platforms and digital products. Explore ECLIPSE, Nova Network and my work." />
 <meta property="og:image" content="https://vini-portfolio.onrender.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -1113,6 +1113,72 @@
   .cta { border-radius:8px; }
   .brand i { animation:none; box-shadow:none; }
   @media(max-width:650px) { .hero .wrap { padding-block:58px 36px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } section { padding-block:42px; } }
+
+  /* Focused portfolio refresh */
+  :root {
+    color-scheme: dark;
+    --bg: #09090b;
+    --surface: #111114;
+    --surface-2: #18181d;
+    --ink: #f4f4f5;
+    --muted: #a1a1aa;
+    --line: #27272f;
+    --star: #a78bfa;
+    --nebula: #c4b5fd;
+    --danger: #fb7185;
+    --star-soft: rgba(167,139,250,.10);
+    --nav-bg: rgba(9,9,11,.88);
+    --glow: 0 14px 42px rgba(0,0,0,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]):not([data-theme="black"]) {
+      color-scheme: dark;
+      --bg:#09090b; --surface:#111114; --surface-2:#18181d;
+      --ink:#f4f4f5; --muted:#a1a1aa; --line:#27272f;
+      --star:#a78bfa; --nebula:#c4b5fd; --star-soft:rgba(167,139,250,.10);
+      --nav-bg:rgba(9,9,11,.88);
+    }
+  }
+  html { scroll-padding-top: 76px; }
+  body { background:var(--bg); }
+  .hero { background: radial-gradient(ellipse at 78% 12%, rgba(124,58,237,.12), transparent 42%), var(--bg); }
+  .hero .wrap { padding-block: clamp(76px,11vw,132px) 64px; }
+  .hero h1 { max-width: 13ch; font-size:clamp(2.65rem,7vw,5.35rem); letter-spacing:-.055em; }
+  .lede { max-width:58ch; font-size:clamp(1rem,1.5vw,1.15rem); }
+  .stats { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); margin-top:36px; }
+  .stat { padding:18px; }
+  section { padding-block:clamp(48px,7vw,84px); }
+  .sec-head { margin-bottom:26px; }
+  .card, figure.diagram, .contact { border-radius:18px; }
+  .card { padding:clamp(18px,2.5vw,26px); }
+  .card:hover { transform:translateY(-3px); box-shadow:var(--glow); }
+  .pill { border-radius:8px; }
+  .eclipse-intro { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:24px; }
+  .eclipse-intro h3 { font-size:clamp(1.25rem,2vw,1.65rem); margin:7px 0; }
+  .eclipse-grid { margin-top:18px; }
+  .eclipse-grid .card { min-height:220px; }
+  .eclipse-note { margin-top:18px; padding:22px 24px; border:1px solid var(--line); border-left:3px solid var(--star); border-radius:14px; background:var(--surface-2); }
+  .eclipse-note p { margin:7px 0 0; color:var(--muted); }
+  .cta { border-radius:10px; transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+  .cta:hover { transform:translateY(-1px); }
+  .cta.primary { background:var(--star); color:#100d18; border-color:var(--star); }
+  .brand i { background:var(--star); }
+  .ticker { background:var(--surface); }
+  .ticker-track { animation-duration:85s; }
+  .contact { padding:clamp(22px,4vw,42px); }
+  .contact h2 { font-size:clamp(1.8rem,4vw,2.7rem); }
+  footer { background:#070709; }
+  @media (max-width:700px) {
+    .hero .wrap { padding-block:76px 48px; }
+    .eclipse-intro { grid-template-columns:1fr; }
+    .eclipse-grid .card { min-height:0; }
+    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .nav-links { gap:0; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+  }
+
 </style>
 <script>if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("loading");</script>
 </head>
@@ -1127,7 +1193,7 @@
     <div class="nav-right">
     <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
-      <a href="#community">Discord work</a>
+      
       <a href="#eclipse">ECLIPSE</a>
       <a href="#projects">Projects</a>
       
@@ -1173,12 +1239,12 @@
     </div>
     <div class="orbit" aria-label="My five areas of work, orbiting">
       <div class="orb o3">
-        <span class="planet"><a href="#creative" style="--c: var(--nebula)">Creative</a></span>
+        <span class="planet"></span>
         <span class="planet bottom"></span>
       </div>
       <div class="orb o2">
-        <span class="planet"><a href="#community">Community</a></span>
-        <span class="planet bottom"><a href="#security" style="--c: var(--danger)">Security</a></span>
+        <span class="planet"></span>
+        <span class="planet bottom"></span>
       </div>
       <div class="orb o1">
         <span class="planet"><a href="#projects" style="--c: var(--nebula)">Projects</a></span>
@@ -1217,327 +1283,8 @@
         </div>
       </div>
     </div>
-    <div class="wrap">
->
-    </div>
   </section>
 
-  <div class="band" id="discord-work"><div class="wrap"><span class="eyebrow">Part one</span><h2>Discord work</h2><p>Community, security, process and testing: the work most of my time goes into.</p></div></div>
-  <!-- COMMUNITY -->
-  <section id="community">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Community leadership</span>
-        <h2>Founder, director and moderator</h2>
-        <p>I run my own multi-brand network and moderate some of the largest Roblox communities on Discord.</p>
-      </div>
-      <div class="skillrow reveal" data-skill-box="community" aria-label="Community skills"><div class="skb"><code>MOD</code><b>Large-scale moderation</b><span>Servers up to 90k</span></div><div class="skb"><code>LDR</code><b>Staff leadership</b><span>Mod teams &amp; roles</span></div><div class="skb"><code>GOV</code><b>Governance &amp; treaties</b><span>Charters, mergers</span></div><div class="skb"><code>NET</code><b>Multi-brand network</b><span>5 Galaxy brands</span></div></div>
-
-      <div class="grid">
-        <article class="card reveal">
-          <span class="kicker">Founder &amp; director</span>
-          <h3>The Discord communities</h3>
-          <p>A multi-brand Discord ecosystem of 1.5k–2k members.</p>
-          <div class="pills">
-            <a class="pill" href="https://discord.gg/JJkyD2Rhc" target="_blank" rel="noopener">Galaxy Empire ↗</a><span class="pill">Galaxy Studios</span><span class="pill">Galaxy Ad Solutions</span>
-            <span class="pill">Celestial Services</span><span class="pill">Blox Donate</span>
-          </div>
-        </article>
-        <article class="card reveal">
-          <span class="kicker">Governance</span>
-          <h3>Mergers &amp; treaties</h3>
-          <p>Structured inter-community partnerships and governance frameworks:</p>
-          <ul>
-            <li>Galaxy Empire &amp; Zen Services Merger Charter</li>
-            <li>Project RMC Treaty of Declaration</li>
-          </ul>
-        </article>
-
-        <figure class="diagram span reveal">
-          <div class="diagram-scroll">
-            <svg viewBox="0 0 800 330" role="img" aria-label="Galaxy network map: five brands around the network hub, Zen Services joined to Galaxy Empire by a merger charter, and Project RMC joined to the network by a treaty.">
-              <!-- links -->
-              <line class="edge flow" x1="355" y1="145" x2="290" y2="117" />
-              <line class="edge flow" x1="445" y1="145" x2="510" y2="117" />
-              <line class="edge flow" x1="355" y1="200" x2="300" y2="236" />
-              <line class="edge flow" x1="445" y1="200" x2="500" y2="236" />
-              <line class="edge flow" x1="400" y1="226" x2="400" y2="276" />
-              <line class="edge dashed" x1="210" y1="46" x2="210" y2="86" />
-              <text class="t-edge" x="218" y="70">merger charter</text>
-              <line class="edge dashed" x1="400" y1="46" x2="400" y2="118" />
-              <text class="t-edge" x="408" y="86">treaty</text>
-
-              <!-- hub -->
-              <circle class="hub" cx="400" cy="172" r="54" />
-              <text class="t-title" x="400" y="168" text-anchor="middle">Galaxy</text>
-              <text class="t-sub" x="400" y="186" text-anchor="middle">1.5k–2k members</text>
-
-              <!-- brands -->
-              <rect class="node hot" x="125" y="86" width="170" height="32" rx="16" />
-              <text class="t-title" x="210" y="107" text-anchor="middle">Galaxy Empire</text>
-              <rect class="node" x="505" y="86" width="170" height="32" rx="16" />
-              <text class="t-title" x="590" y="107" text-anchor="middle">Galaxy Studios</text>
-              <rect class="node" x="125" y="236" width="180" height="32" rx="16" />
-              <text class="t-title" x="215" y="257" text-anchor="middle">Galaxy Ad Solutions</text>
-              <rect class="node" x="495" y="236" width="180" height="32" rx="16" />
-              <text class="t-title" x="585" y="257" text-anchor="middle">Celestial Services</text>
-              <rect class="node" x="330" y="276" width="140" height="32" rx="16" />
-              <text class="t-title" x="400" y="297" text-anchor="middle">Blox Donate</text>
-
-              <!-- partners -->
-              <rect class="node cool" x="135" y="14" width="150" height="32" rx="16" />
-              <text class="t-title" x="210" y="35" text-anchor="middle">Zen Services</text>
-              <rect class="node cool" x="330" y="14" width="140" height="32" rx="16" />
-              <text class="t-title" x="400" y="35" text-anchor="middle">Project RMC</text>
-
-            </svg>
-          </div>
-          <figcaption><b>The Galaxy network.</b> Five brands share one community. Zen Services joined Galaxy Empire through the merger charter, and Project RMC is bound to the network by the Treaty of Declaration.</figcaption>
-        </figure>
-
-        <article class="card reveal span" style="grid-column: 1 / -1;">
-          <span class="kicker">Moderation &amp; administration</span>
-          <h3>Large-scale moderation</h3>
-          <div class="roles">
-            <div class="role"><b>Junior Moderator</b><span><a href="https://discord.gg/vtacNP4kG" target="_blank" rel="noopener">Roblox community server ↗</a> · 90,000 members</span></div>
-            <div class="role"><b>Head Administrator</b><span>Owned Galaxy network hubs</span></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECURITY -->
-  <section id="security">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Server security architecture</span>
-        <h2>A layered defense grid</h2>
-        <p>Raids and permission escalations have to get through several bot layers, and server ownership itself sits in a separate Vault Account that never takes part in day-to-day moderation.</p>
-      </div>
-      <div class="botroll" aria-label="Security bots in use" role="img"><div class="botroll-track"><span>Wick</span><span>Bravers</span><span>Security Bot</span><span>Krypton</span><span>Dyno</span><span>Carl-bot</span><span>Sapphire</span><span>JailBot</span><span>Nova 3.0</span><span>Wick</span><span>Bravers</span><span>Security Bot</span><span>Krypton</span><span>Dyno</span><span>Carl-bot</span><span>Sapphire</span><span>JailBot</span><span>Nova 3.0</span></div></div>
-      <div class="skillrow reveal" data-skill-box="security" aria-label="Security skills"><div class="skb"><code>SEC</code><b>Anti-nuke &amp; raid defense</b><span>8-bot layered stack</span></div><div class="skb"><code>PRM</code><b>Permission architecture</b><span>Least-privilege roles</span></div><div class="skb"><code>VLT</code><b>Vault Account</b><span>Ownership kept safe</span></div><div class="skb"><code>SIM</code><b>Raid simulation</b><span>Attack tests in sandbox</span></div></div>
-
-      <div class="grid">
-        <figure class="diagram round reveal">
-          <svg viewBox="0 0 460 440" role="img" aria-label="Defense grid: an outer anti-nuke layer, a moderation and automod layer, a containment layer and the Vault Account holding server ownership at the core. A raid attempt is stopped at the outer layer.">
-            <circle class="ring ring1" cx="230" cy="220" r="200" />
-            <circle class="ring ring2" cx="230" cy="220" r="148" />
-            <circle class="ring ring3" cx="230" cy="220" r="96" />
-            <circle class="pulse" cx="230" cy="220" r="46" />
-            <circle class="core" cx="230" cy="220" r="46" />
-
-            <text class="t-title" x="230" y="44" text-anchor="middle">Anti-nuke &amp; raid</text>
-            <text class="t-sub" x="230" y="60" text-anchor="middle">Wick · Bravers · Security Bot · Krypton</text>
-            <text class="t-title" x="230" y="96" text-anchor="middle">Moderation &amp; automod</text>
-            <text class="t-sub" x="230" y="112" text-anchor="middle">Dyno · Carl-bot · Sapphire</text>
-            <text class="t-title" x="230" y="148" text-anchor="middle">Containment</text>
-            <text class="t-sub" x="230" y="164" text-anchor="middle">JailBot</text>
-            <text class="t-title" x="230" y="216" text-anchor="middle">Vault</text>
-            <text class="t-sub" x="230" y="232" text-anchor="middle">ownership</text>
-
-            <path class="attack" d="M18,420 L82,358" />
-            <line class="attack-x" x1="80" y1="348" x2="96" y2="364" />
-            <line class="attack-x" x1="96" y1="348" x2="80" y2="364" />
-            <text class="t-danger" x="14" y="408">raid / nuke</text>
-            <g id="raidLayer"></g>
-          </svg>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">How I work</span>
-        <h2>Moderation and bot testing, step by step</h2>
-        <p>The process behind the numbers: how a problem moves through my servers, and how a bot gets tested before it goes anywhere near a live community. Tap any step.</p>
-      </div>
-      <div class="botroll" aria-label="Bots used in the moderation flow" role="img"><div class="botroll-track"><span>Wick</span><span>Bravers</span><span>Security Bot</span><span>Krypton</span><span>Dyno</span><span>Carl-bot</span><span>Sapphire</span><span>JailBot</span><span>Nova 3.0</span><span>Wick</span><span>Bravers</span><span>Security Bot</span><span>Krypton</span><span>Dyno</span><span>Carl-bot</span><span>Sapphire</span><span>JailBot</span><span>Nova 3.0</span></div></div>
-      <div class="skillrow reveal" data-skill-box="process" aria-label="Process skills"><div class="skb"><code>AUT</code><b>Automod tuning</b><span>Fewer false positives</span></div><div class="skb"><code>LOG</code><b>Case logs &amp; appeals</b><span>Every action recorded</span></div><div class="skb"><code>QA</code><b>Bot testing</b><span>Sandbox before live</span></div></div>
-
-      <div class="flow-tabs" role="group" aria-label="Choose a flowchart">
-        <button type="button" data-flow="mod" aria-pressed="true">Discord moderation</button>
-        <button type="button" data-flow="test" aria-pressed="false">Bot testing</button>
-      </div>
-
-      <figure class="diagram flowchart reveal" id="flow-mod" data-flow-panel="mod">
-        <p class="swipe">Swipe sideways to see the whole flow →</p>
-        <div class="diagram-scroll">
-          <svg viewBox="0 0 900 370" role="img" aria-label="Moderation flowchart: detect, triage, then either an anti-nuke lockdown for raids or the action ladder of warn, mute, jail, kick and ban for rule breaks; both are logged, then reviewed and appeals handled, which feeds back into detection.">
-            <defs>
-              <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z" /></marker>
-              <marker id="arrMh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker>
-            </defs>
-            <line class="edge flow" x1="150" y1="165" x2="186" y2="165" marker-end="url(#arrMh)" />
-            <path class="edge flow" d="M250,120 C250,63 300,63 346,63" marker-end="url(#arrMh)" />
-            <text class="t-no" x="262" y="84">raid / nuke</text>
-            <path class="edge flow teal" d="M250,210 C250,248 300,248 346,248" marker-end="url(#arrM)" />
-            <text class="t-yes" x="262" y="240">rule break</text>
-            <line class="edge flow" x1="520" y1="63" x2="566" y2="63" marker-end="url(#arrMh)" />
-            <path class="edge flow" d="M720,63 C740,63 740,145 746,145" marker-end="url(#arrMh)" />
-            <path class="edge flow teal" d="M690,248 C730,248 730,185 746,185" marker-end="url(#arrM)" />
-            <path class="edge dashed" d="M820,200 L820,339 L580,339" marker-end="url(#arrM)" />
-            <path class="edge dashed" d="M380,339 L80,339 L80,204" marker-end="url(#arrM)" />
-
-            <g class="fnode" data-i="0" tabindex="0" role="button" aria-label="Step 1, Detect">
-              <rect class="box" x="10" y="130" width="140" height="70" rx="10" />
-              <text class="n" x="22" y="148">01</text>
-              <text class="t-title" x="80" y="168" text-anchor="middle">Detect</text>
-              <text class="t-sub" x="80" y="186" text-anchor="middle">automod · reports</text>
-            </g>
-            <g class="fnode" data-i="1" tabindex="0" role="button" aria-label="Step 2, Triage">
-              <polygon class="box" points="250,120 310,165 250,210 190,165" />
-              <text class="n" x="250" y="146" text-anchor="middle">02</text>
-              <text class="t-title" x="250" y="170" text-anchor="middle">Triage</text>
-              <text class="t-sub" x="250" y="186" text-anchor="middle">what is it?</text>
-            </g>
-            <g class="fnode warn" data-i="2" tabindex="0" role="button" aria-label="Step 3a, Lockdown">
-              <rect class="box" x="350" y="30" width="170" height="66" rx="10" />
-              <text class="n" x="362" y="47">03a</text>
-              <text class="t-title" x="435" y="62" text-anchor="middle">Lockdown</text>
-              <text class="t-sub" x="435" y="80" text-anchor="middle">anti-nuke bots react</text>
-            </g>
-            <g class="fnode" data-i="3" tabindex="0" role="button" aria-label="Step 4a, Restore and audit">
-              <rect class="box" x="570" y="30" width="150" height="66" rx="10" />
-              <text class="n" x="582" y="47">04a</text>
-              <text class="t-title" x="645" y="62" text-anchor="middle">Restore &amp; audit</text>
-              <text class="t-sub" x="645" y="80" text-anchor="middle">roles · channels · perms</text>
-            </g>
-            <g class="fnode" data-i="4" tabindex="0" role="button" aria-label="Step 3b, Action ladder">
-              <rect class="box" x="350" y="200" width="340" height="100" rx="10" />
-              <text class="n" x="362" y="218">03b</text>
-              <text class="t-title" x="520" y="222" text-anchor="middle">Action ladder</text>
-              <text class="t-sub" x="520" y="238" text-anchor="middle">lowest action that fixes it</text>
-              <rect class="chip" x="362" y="252" width="58" height="30" rx="15" style="fill: var(--danger); fill-opacity: .08" />
-              <text class="chip-t" x="391" y="271" text-anchor="middle">Warn</text>
-              <rect class="chip" x="428" y="252" width="58" height="30" rx="15" style="fill: var(--danger); fill-opacity: .18" />
-              <text class="chip-t" x="457" y="271" text-anchor="middle">Mute</text>
-              <rect class="chip" x="494" y="252" width="58" height="30" rx="15" style="fill: var(--danger); fill-opacity: .3" />
-              <text class="chip-t" x="523" y="271" text-anchor="middle">Jail</text>
-              <rect class="chip" x="560" y="252" width="58" height="30" rx="15" style="fill: var(--danger); fill-opacity: .45" />
-              <text class="chip-t" x="589" y="271" text-anchor="middle">Kick</text>
-              <rect class="chip" x="626" y="252" width="58" height="30" rx="15" style="fill: var(--danger); fill-opacity: .65" />
-              <text class="chip-t" x="655" y="271" text-anchor="middle">Ban</text>
-            </g>
-            <g class="fnode" data-i="5" tabindex="0" role="button" aria-label="Step 5, Log and evidence">
-              <rect class="box" x="750" y="130" width="140" height="70" rx="10" />
-              <text class="n" x="762" y="148">05</text>
-              <text class="t-title" x="820" y="168" text-anchor="middle">Log &amp; evidence</text>
-              <text class="t-sub" x="820" y="186" text-anchor="middle">mod-log channel</text>
-            </g>
-            <g class="fnode" data-i="6" tabindex="0" role="button" aria-label="Step 6, Review and tune">
-              <rect class="box" x="380" y="322" width="200" height="34" rx="17" />
-              <text class="t-title" x="480" y="344" text-anchor="middle">06 · Review, appeals &amp; tune</text>
-            </g>
-          </svg>
-        </div>
-        <div class="flow-detail" aria-live="polite"></div>
-        <div class="flow-ctrl"><button type="button" class="flow-play">Play the flow</button><span>or tap a step</span></div>
-      </figure>
-
-      <figure class="diagram flowchart reveal" id="flow-test" data-flow-panel="test" hidden>
-        <p class="swipe">Swipe sideways to see the whole flow →</p>
-        <div class="diagram-scroll">
-          <svg viewBox="0 50 960 220" role="img" aria-label="Bot testing flowchart: sandbox server, set permissions, simulate attacks, check results, then a pass or fail decision. Failures go to tuning and back to simulation; passes go live and are monitored.">
-            <defs>
-              <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z" /></marker>
-              <marker id="arrTh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker>
-              <marker id="arrTr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--danger)" /></marker>
-            </defs>
-            <line class="edge flow" x1="140" y1="113" x2="170" y2="113" marker-end="url(#arrTh)" />
-            <line class="edge flow" x1="304" y1="113" x2="334" y2="113" marker-end="url(#arrTh)" />
-            <line class="edge flow" x1="468" y1="113" x2="498" y2="113" marker-end="url(#arrTh)" />
-            <line class="edge flow" x1="632" y1="113" x2="652" y2="113" marker-end="url(#arrTh)" />
-            <line class="edge flow teal" x1="776" y1="113" x2="806" y2="113" marker-end="url(#arrT)" />
-            <text class="t-yes" x="791" y="102" text-anchor="middle">pass</text>
-            <path class="attack" d="M716,158 L716,236 L594,236" marker-end="url(#arrTr)" />
-            <text class="t-no" x="724" y="200">fail</text>
-            <path class="attack" d="M424,236 L403,236 L403,150" marker-end="url(#arrTr)" />
-
-            <g class="fnode" data-i="0" tabindex="0" role="button" aria-label="Step 1, Sandbox server">
-              <rect class="box" x="10" y="80" width="130" height="66" rx="10" />
-              <text class="n" x="22" y="97">01</text>
-              <text class="t-title" x="75" y="112" text-anchor="middle">Sandbox</text>
-              <text class="t-sub" x="75" y="130" text-anchor="middle">private test server</text>
-            </g>
-            <g class="fnode" data-i="1" tabindex="0" role="button" aria-label="Step 2, Permissions">
-              <rect class="box" x="174" y="80" width="130" height="66" rx="10" />
-              <text class="n" x="186" y="97">02</text>
-              <text class="t-title" x="239" y="112" text-anchor="middle">Permissions</text>
-              <text class="t-sub" x="239" y="130" text-anchor="middle">least privilege</text>
-            </g>
-            <g class="fnode warn" data-i="2" tabindex="0" role="button" aria-label="Step 3, Simulate">
-              <rect class="box" x="338" y="80" width="130" height="66" rx="10" />
-              <text class="n" x="350" y="97">03</text>
-              <text class="t-title" x="403" y="112" text-anchor="middle">Simulate</text>
-              <text class="t-sub" x="403" y="130" text-anchor="middle">spam · raids · nukes</text>
-            </g>
-            <g class="fnode" data-i="3" tabindex="0" role="button" aria-label="Step 4, Check results">
-              <rect class="box" x="502" y="80" width="130" height="66" rx="10" />
-              <text class="n" x="514" y="97">04</text>
-              <text class="t-title" x="567" y="112" text-anchor="middle">Check</text>
-              <text class="t-sub" x="567" y="130" text-anchor="middle">logs · false positives</text>
-            </g>
-            <g class="fnode" data-i="4" tabindex="0" role="button" aria-label="Step 5, Pass or fail">
-              <polygon class="box" points="716,68 776,113 716,158 656,113" />
-              <text class="n" x="716" y="96" text-anchor="middle">05</text>
-              <text class="t-title" x="716" y="118" text-anchor="middle">Pass?</text>
-            </g>
-            <g class="fnode" data-i="5" tabindex="0" role="button" aria-label="Step 6, Tune config">
-              <rect class="box" x="428" y="219" width="166" height="34" rx="17" />
-              <text class="t-title" x="511" y="241" text-anchor="middle">06 · Tune &amp; re-test</text>
-            </g>
-            <g class="fnode" data-i="6" tabindex="0" role="button" aria-label="Step 7, Go live">
-              <rect class="box" x="810" y="80" width="140" height="66" rx="10" />
-              <text class="n" x="822" y="97">07</text>
-              <text class="t-title" x="880" y="112" text-anchor="middle">Go live</text>
-              <text class="t-sub" x="880" y="130" text-anchor="middle">brief staff · monitor</text>
-            </g>
-          </svg>
-        </div>
-        <div class="flow-detail" aria-live="polite"></div>
-        <div class="flow-ctrl"><button type="button" class="flow-play">Play the flow</button><span>or tap a step</span></div>
-      </figure>
-      <figure class="diagram span reveal">
-        <div class="diagram-scroll">
-          <svg viewBox="0 0 900 300" role="img" aria-label="Skill stack, bottom to top: Discord foundations, moderation and security, bots, testing, deployment and monitoring, then AI products on top.">
-            <rect class="node" x="60" y="232" width="780" height="46" rx="10" /><text class="t-title" x="450" y="260" text-anchor="middle">Discord foundations · servers, roles, permissions</text>
-            <rect class="node hot" x="60" y="186" width="780" height="40" rx="10" /><text class="t-title" x="450" y="211" text-anchor="middle">Moderation &amp; security · automod, anti-nuke, Vault Account</text>
-            <rect class="node cool" x="60" y="142" width="780" height="38" rx="10" /><text class="t-title" x="450" y="166" text-anchor="middle">Bots I build · Python, verification, leveling, anti-spam</text>
-            <rect class="node" x="60" y="100" width="780" height="36" rx="10" /><text class="t-title" x="450" y="123" text-anchor="middle">Testing · sandbox, attack simulation, pass / fail loop</text>
-            <rect class="node" x="60" y="60" width="780" height="34" rx="10" /><text class="t-title" x="450" y="82" text-anchor="middle">Deploy &amp; monitor · Render, UptimeRobot, live alerts</text>
-            <rect class="node hot" x="60" y="18" width="780" height="34" rx="10" /><text class="t-title" x="450" y="40" text-anchor="middle">AI products · Product design, web prototypes</text>
-            <path class="edge flow" d="M450,286 L450,262" marker-end="url(#arrST)" />
-            <defs><marker id="arrST" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker></defs>
-          </svg>
-        </div>
-        <figcaption><b>My skill stack.</b> Each layer rests on the one below it: AI products are only as safe as the testing and moderation under them.</figcaption>
-      </figure>
-      <div class="subhead reveal"><span class="kicker">Testing</span><h3>How I test every bot</h3><p>Every bot runs through the same attacks in a private sandbox before it touches a live community.</p></div>
-      <div class="test-grid">
-        <div class="tcard reveal"><code>SPAM</code><b>Message floods</b><span>Can it stop a flood without slowing normal chat?</span></div>
-        <div class="tcard reveal"><code>JOIN</code><b>Mass joins</b><span>Alt accounts join at once. Does it react fast enough?</span></div>
-        <div class="tcard reveal"><code>NUKE</code><b>Channel &amp; role deletes</b><span>Does the anti-nuke layer stop it and log who did it?</span></div>
-        <div class="tcard reveal"><code>LINK</code><b>Bad links</b><span>Scam and invite links are caught and removed.</span></div>
-        <div class="tcard reveal"><code>PERM</code><b>Permission checks</b><span>The bot can act on raiders but not on staff.</span></div>
-        <div class="tcard reveal"><code>FP</code><b>False positives</b><span>Innocent members must never be punished by mistake.</span></div>
-        <div class="tcard reveal flow-test" data-flow="mod"><code>MOD FLOW</code><b>Moderation flow test</b><span>A test case runs through every step: detect, triage, action ladder, log, then appeal and tune.</span></div>
-        <div class="tcard reveal flow-test" data-flow="test"><code>BOT FLOW</code><b>Bot flow test</b><span>Sandbox, permissions, simulate, check. A fail goes back to tune and re-test, and only a pass goes live.</span></div>
-      </div>
-      <div class="subhead reveal"><span class="kicker">Experience</span><h3>Where I've worked</h3></div>
-      <div class="xp-wrap">
-        <ol class="xp">
-          <li class="reveal"><time>Now</time><div><b>Founder &amp; director, <a href="https://discord.gg/JJkyD2Rhc" target="_blank" rel="noopener">Galaxy Empire ↗</a></b><span>Five community brands, 1.5k–2k members. Governance, mergers and treaties.</span></div></li>
-          <li class="reveal"><time>Moderation</time><div><b>Junior moderator, <a href="https://discord.gg/vtacNP4kG" target="_blank" rel="noopener">Roblox community server ↗</a></b><span>Moderating a server of 90,000 members.</span></div></li>
-          <li class="reveal"><time>Security</time><div><b>Server security architect</b><span>Built a layered defence: anti-nuke, automod and containment, with ownership kept in a separate Vault Account.</span></div></li>
-          <li class="reveal"><time>Bots</time><div><b>Bot developer, Nova 3.0 Ultimate</b><span>Verification views, leveling, anti-spam and AFK tracking, live in communities.</span></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
   <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -1631,87 +1378,21 @@
     </div>
   </section>
 
-  <!-- CREATIVE -->
-  <section id="creative">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Creative production</span>
-        <h2>Football edits with original sound</h2>
-        <p>European football and La Liga highlights, cut to the beat and scored with my own music.</p>
-      </div>
-      <div class="skillrow reveal" data-skill-box="creative" aria-label="Creative skills"><div class="skb"><code>CUT</code><b>Highlight editing</b><span>European football</span></div><div class="skb"><code>BPM</code><b>Beat-synced cutting</b><span>Cuts on the drop</span></div><div class="skb"><code>VEL</code><b>Velocity curves</b><span>Speed ramps</span></div><div class="skb"><code>MUS</code><b>Original soundtracks</b><span>Google Flow Music</span></div></div>
-
-      <div class="grid">
-        <article class="card reveal">
-          <span class="kicker">Video</span>
-          <h3>Football video editing</h3>
-          <p>European football and La Liga highlight edits. I source raw match footage and sync cuts to beat drops and velocity curves.</p>
-        </article>
-        <article class="card reveal">
-          <span class="kicker">Audio</span>
-          <h3>Original soundtracks</h3>
-          <p>Custom background scores and audio tracks for my edits, produced with Google Flow Music Premium.</p>
-        </article>
-
-        <figure class="diagram span reveal">
-          <div class="diagram-scroll">
-            <svg viewBox="0 0 800 130" role="img" aria-label="Edit pipeline: raw match footage, cut on beat drops, velocity curves, original score from Google Flow Music, finished highlight edit.">
-              <defs>
-                <marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hot" d="M0,0 L10,5 L0,10 z" /></marker>
-              </defs>
-              <rect class="node" x="10" y="30" width="135" height="66" rx="10" />
-              <text class="t-title" x="77" y="58" text-anchor="middle">Raw footage</text>
-              <text class="t-sub" x="77" y="78" text-anchor="middle">match sources</text>
-
-              <rect class="node" x="173" y="30" width="135" height="66" rx="10" />
-              <text class="t-title" x="240" y="58" text-anchor="middle">Beat cuts</text>
-              <text class="t-sub" x="240" y="78" text-anchor="middle">synced to drops</text>
-
-              <rect class="node" x="336" y="30" width="135" height="66" rx="10" />
-              <text class="t-title" x="403" y="58" text-anchor="middle">Velocity</text>
-              <text class="t-sub" x="403" y="78" text-anchor="middle">speed curves</text>
-
-              <rect class="node cool" x="499" y="30" width="135" height="66" rx="10" />
-              <text class="t-title" x="566" y="58" text-anchor="middle">Original score</text>
-              <text class="t-sub" x="566" y="78" text-anchor="middle">Google Flow Music</text>
-
-              <rect class="node hot" x="662" y="30" width="128" height="66" rx="10" />
-              <text class="t-title" x="726" y="58" text-anchor="middle">Highlight</text>
-              <text class="t-sub" x="726" y="78" text-anchor="middle">La Liga · Europe</text>
-
-              <line class="edge flow" x1="145" y1="63" x2="169" y2="63" marker-end="url(#arrE)" />
-              <line class="edge flow" x1="308" y1="63" x2="332" y2="63" marker-end="url(#arrE)" />
-              <line class="edge flow" x1="471" y1="63" x2="495" y2="63" marker-end="url(#arrE)" />
-              <line class="edge flow" x1="634" y1="63" x2="658" y2="63" marker-end="url(#arrE)" />
-            </svg>
-          </div>
-          <figcaption><b>From raw footage to a finished edit.</b> Every cut lands on the music, and the music is written for the edit.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section id="contact">
     <div class="wrap">
       <div class="contact card reveal">
         <span class="eyebrow">Contact</span>
         <h2>Let's work together</h2>
-        <p>For projects, collaborations, moderation roles or ads, email me directly.</p>
-        <ul class="need" aria-label="What to include in your message">
-          <li><b>Bots</b> a Discord bot or verification flow</li>
-          <li><b>Moderation</b> help with a server or raid defence</li>
-          <li><b>Edits</b> football highlights or soundtracks</li>
-          <li><b>Ads</b> placement, timing and budget in INR or crypto</li>
-        </ul>
+        <p>For software projects, Discord communities and collaborations, get in touch.</p>
         <div class="mail-row">
           <span class="mail" id="mailText">vini.official.netops@gmail.com</span>
           <button class="cta" type="button" id="copyMail">Copy email</button>
           <a class="cta primary" href="mailto:vini.official.netops@gmail.com">Send an email</a>
         </div>
         <div class="mail-row join">
-          <a class="cta" href="https://discord.gg/JJkyD2Rhc" target="_blank" rel="noopener">Join Galaxy Empire</a>
-          <a class="cta" href="https://discord.gg/vtacNP4kG" target="_blank" rel="noopener">Roblox community server</a>
+          <a class="cta" href="https://github.com/vinayakbhattacharjee012-png" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="cta" href="https://nova-network-vd0k.onrender.com/" target="_blank" rel="noopener">Nova Network ↗</a>
         </div>
         <div class="handle">
           <span>Discord</span><b id="handle">daring_lynx_05522</b>
